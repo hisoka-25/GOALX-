@@ -136,6 +136,22 @@ export async function createPayment(
   });
 }
 
+// ---------- Vérification d'un paiement (statut pay-in) ----------
+
+// Récupère l'état d'une demande de paiement chez Jèko.
+// Utilisé par la route de synchro pour ne créditer un dépôt
+// que si le paiement a RÉELLEMENT abouti chez Jèko.
+export async function getPaymentRequest(
+  paymentRequestId: string
+): Promise<JekoPayment> {
+  return request<JekoPayment>(
+    `/payment_requests/${encodeURIComponent(
+      paymentRequestId
+    )}`,
+    { method: "GET" }
+  );
+}
+
 // ---------- Contacts bénéficiaires (pour les transferts) ----------
 
 export async function findOrCreateContact(params: {
