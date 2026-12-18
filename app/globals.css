@@ -2,8 +2,8 @@
 
 :root {
   /* Thème néon eFootball — bleu nuit + cyan + magenta */
-  --background: #05060f;
-  --background-soft: #070b1e;
+  --background: #06134D;
+  --background-soft: #081A63;
   --surface: rgba(14, 21, 48, 0.72);
   --surface-light: rgba(20, 29, 59, 0.72);
   --surface-hover: rgba(27, 39, 72, 0.85);
@@ -59,17 +59,12 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
-  background:
-    linear-gradient(
-      rgba(5, 6, 15, 0.62),
-      rgba(7, 11, 30, 0.72)
-    ),
-    url("/neon-bg.webp");
+  background: linear-gradient(135deg, #06134D 0%, #081A63 50%, #0A217A 100%);
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
   background-attachment: fixed;
-  background-color: #05060f;
+  background-color: #06134D;
   color: var(--text);
   font-family: var(--font-body);
   text-rendering: optimizeLegibility;
