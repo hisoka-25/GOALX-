@@ -11,13 +11,13 @@
   --border: rgba(90, 140, 255, 0.22);
   --border-light: rgba(90, 140, 255, 0.32);
 
-  --text: #f4f7ff;
-  --text-soft: #c3cde0;
-  --muted: #93a0cc;
+  --text: #ffffff;
+  --text-soft: #DCE6F7;
+  --muted: #B8CBE8;
 
-  --primary: #34d8ff;
-  --primary-hover: #6ae6ff;
-  --primary-dark: #04101f;
+  --primary: #29E879;
+  --primary-hover: #4ef39a;
+  --primary-dark: #04180F;
   --magenta: #ff2fd0;
   --blue: #3d6bff;
 
@@ -30,6 +30,7 @@
   --shadow-card: 0 18px 48px rgba(0, 0, 0, 0.28);
 
   --font-display:
+    "Barlow Condensed",
     "Arial Narrow",
     "Roboto Condensed",
     "Helvetica Neue",
@@ -244,19 +245,19 @@ h2 em {
 /* Boutons globaux */
 .button {
   min-height: 49px;
-  border: 1px solid transparent;
+  border: 1px solid rgba(114, 247, 176, 0.45);
   border-radius: 10px;
   padding: 0 22px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: linear-gradient(120deg, #34d8ff, #41b8ff);
-  color: var(--primary-dark);
-  box-shadow: 0 0 26px rgba(52, 216, 255, 0.5);
+  background: linear-gradient(120deg, #29E879, #23D6A3);
+  color: #04180F;
+  box-shadow: 0 0 26px rgba(41, 232, 121, 0.42);
   font-family: var(--font-display);
   font-size: 0.8rem;
-  font-weight: 900;
+  font-weight: 800;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   cursor: pointer;
@@ -269,29 +270,20 @@ h2 em {
 
 .button:hover {
   filter: brightness(1.08);
-  box-shadow: 0 0 34px rgba(52, 216, 255, 0.7);
+  box-shadow: 0 0 34px rgba(41, 232, 121, 0.6);
   transform: translateY(-2px);
 }
 
-/* Bouton héros : dégradé cyan -> bleu -> magenta (CTA principal) */
+/* Bouton héros : dégradé vert (CTA principal) */
 .button--hero {
   border-radius: 12px;
-  background: linear-gradient(
-    110deg,
-    #34d8ff 0%,
-    #3d6bff 50%,
-    #ff2fd0 100%
-  );
-  box-shadow:
-    0 0 30px rgba(61, 107, 255, 0.6),
-    0 0 38px rgba(255, 47, 208, 0.4);
+  background: linear-gradient(110deg, #29E879 0%, #23D6A3 100%);
+  box-shadow: 0 0 30px rgba(41, 232, 121, 0.5);
 }
 
 .button--hero:hover {
   filter: brightness(1.06);
-  box-shadow:
-    0 0 40px rgba(61, 107, 255, 0.75),
-    0 0 50px rgba(255, 47, 208, 0.55);
+  box-shadow: 0 0 40px rgba(41, 232, 121, 0.65);
 }
 
 .button:active {
