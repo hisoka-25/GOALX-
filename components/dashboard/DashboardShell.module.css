@@ -284,19 +284,31 @@
   gap: 11px;
 }
 
+.avatarLink {
+  display: inline-flex;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.avatarLink:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 14px rgba(41, 232, 121, 0.5);
+}
+
 .avatar {
   width: 39px;
   height: 39px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(52, 216, 255, 0.55);
+  border: 1px solid rgba(41, 232, 121, 0.55);
   border-radius: 50%;
-  background: linear-gradient(145deg, #34d8ff, #9f1712);
-  color: #ffffff;
+  background: linear-gradient(145deg, #29E879, #23D6A3);
+  color: #04180F;
   font-family: var(--font-display);
   font-size: 1rem;
-  font-weight: 950;
-  box-shadow: 0 8px 24px rgba(52, 216, 255, 0.14);
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(41, 232, 121, 0.14);
 }
 
 .identity {

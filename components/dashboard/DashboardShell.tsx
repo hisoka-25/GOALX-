@@ -15,7 +15,6 @@ import {
   Settings,
   ShieldCheck,
   Swords,
-  User,
   UserPlus,
   Users,
   Wallet,
@@ -67,11 +66,6 @@ const navigation = [
     href: "/wallet",
     label: "Portefeuille",
     icon: Wallet
-  },
-  {
-    href: "/profile",
-    label: "Mon profil",
-    icon: User
   }
 ];
 
@@ -253,9 +247,15 @@ export function DashboardShell({
           </div>
 
           <div className={styles.accountArea}>
-            <span className={styles.avatar}>
-              {initial}
-            </span>
+            <Link
+              href="/profile"
+              className={styles.avatarLink}
+              aria-label="Mon profil"
+            >
+              <span className={styles.avatar}>
+                {initial}
+              </span>
+            </Link>
 
             <div className={styles.identity}>
               <strong>{username}</strong>
