@@ -8,9 +8,10 @@ import {
 import {
   Banknote,
   CheckCircle2,
-  LoaderCircle,
-  Smartphone
+  LoaderCircle
 } from "lucide-react";
+
+import { PaymentBadge, WaveLogo } from "./PaymentBadges";
 
 import {
   requestWithdrawalAction,
@@ -144,7 +145,7 @@ export default function WithdrawClient({
           Numéro Mobile Money (Wave)
         </label>
         <div className={styles.inputWrap}>
-          <Smartphone className={styles.inputIcon} />
+          <WaveLogo className={styles.inputIcon} />
           <input
             id="phone"
             name="phone"
@@ -205,6 +206,12 @@ export default function WithdrawClient({
           <>Retirer{amountValid ? ` ${formatAmount(effectiveAmount)} FCFA` : ""}</>
         )}
       </button>
+
+      <div className={styles.methods}>
+        <PaymentBadge method="wave" />
+        <PaymentBadge method="orange_money" />
+        <PaymentBadge method="mtn" />
+      </div>
 
       <p className={styles.disclaimer}>
         Retrait minimum 2 000 FCFA. Les frais de

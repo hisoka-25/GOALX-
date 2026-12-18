@@ -161,3 +161,11 @@
     transform: rotate(360deg);
   }
 }
+
+.methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}

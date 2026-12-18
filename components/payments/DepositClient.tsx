@@ -8,10 +8,10 @@ import {
 
 import {
   LoaderCircle,
-  ShieldCheck,
-  Smartphone,
-  CreditCard
+  ShieldCheck
 } from "lucide-react";
+
+import { PaymentBadge } from "./PaymentBadges";
 
 import {
   initiateDepositAction,
@@ -235,21 +235,11 @@ export default function DepositClient() {
       </div>
 
       <div className={styles.methods}>
-        <span style={{ background: "#1DC3FF", color: "#041B29", borderColor: "rgba(255,255,255,0.3)" }}>
-          <Smartphone /> Wave
-        </span>
-        <span style={{ background: "#FF6600", color: "#fff", borderColor: "rgba(255,255,255,0.25)" }}>
-          Orange Money
-        </span>
-        <span style={{ background: "#FFCC00", color: "#0B1420", borderColor: "rgba(255,242,166,0.5)" }}>
-          MTN MoMo
-        </span>
-        <span style={{ background: "#0099CC", color: "#fff", borderColor: "rgba(255,255,255,0.25)" }}>
-          Moov Money
-        </span>
-        <span style={{ background: "#3d6bff", color: "#fff", borderColor: "rgba(255,255,255,0.25)" }}>
-          <CreditCard /> Carte
-        </span>
+        <PaymentBadge method="wave" />
+        <PaymentBadge method="orange_money" />
+        <PaymentBadge method="mtn" />
+        <PaymentBadge method="moov" />
+        <PaymentBadge method="card" />
       </div>
     </form>
   );
