@@ -69,7 +69,6 @@ export default async function WithdrawPage() {
         className={styles.backLink}
       >
         <ArrowLeft />
-        Retour au portefeuille
       </Link>
     </div>
   );

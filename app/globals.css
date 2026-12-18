@@ -399,3 +399,27 @@ h2 em {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* ═══ Flèche retour compacte ═══ */
+.backArrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.backArrow:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.backArrow svg {
+  width: 16px;
+  height: 16px;
+}

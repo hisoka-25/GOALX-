@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 
 import {
   ArrowDownLeft,
+  ArrowLeft,
   ArrowUpRight,
   Clock3,
   History,
@@ -286,6 +287,9 @@ export default async function WalletPage() {
 
   return (
     <div className={styles.page}>
+      <Link href="/dashboard" className="backArrow">
+        <ArrowLeft />
+      </Link>
       <header className={styles.heading}>
         <span className="eyebrow">
           Portefeuille

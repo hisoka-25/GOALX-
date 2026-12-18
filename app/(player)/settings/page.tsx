@@ -4,6 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import {
+  ArrowLeft,
   ArrowRight,
   LockKeyhole,
   Mail
@@ -35,6 +36,9 @@ export default async function SettingsPage() {
 
   return (
     <div className={styles.page}>
+      <Link href="/dashboard" className="backArrow">
+        <ArrowLeft />
+      </Link>
       <header className={styles.heading}>
         <span className="eyebrow">
           Mon compte

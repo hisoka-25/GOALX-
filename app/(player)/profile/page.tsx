@@ -6,7 +6,10 @@ import {
   redirect
 } from "next/navigation";
 
+import Link from "next/link";
+
 import {
+  ArrowLeft,
   Gamepad2,
   User
 } from "lucide-react";
@@ -137,6 +140,9 @@ export default async function ProfilePage() {
 
   return (
     <div className={styles.page}>
+      <Link href="/dashboard" className="backArrow">
+        <ArrowLeft />
+      </Link>
       <header
         className={
           styles.heading

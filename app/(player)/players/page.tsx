@@ -4,6 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import {
+  ArrowLeft,
   MessageCircle,
   Swords,
   UserPlus,
@@ -154,6 +155,9 @@ export default async function PlayersPage() {
 
   return (
     <div className={styles.page}>
+      <Link href="/dashboard" className="backArrow">
+        <ArrowLeft />
+      </Link>
       <header className={styles.heading}>
         <p className={styles.eyebrow}>
           <Users />

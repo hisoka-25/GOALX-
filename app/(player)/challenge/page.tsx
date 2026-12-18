@@ -8,6 +8,7 @@ import {
 } from "next/navigation";
 
 import {
+  ArrowLeft,
   Gift,
   Swords,
   UserPlus
@@ -150,6 +151,9 @@ export default async function NewChallengePage({
 
   return (
     <div className={styles.page}>
+      <Link href="/dashboard" className="backArrow">
+        <ArrowLeft />
+      </Link>
       <header className={styles.heading}>
         <span className="eyebrow">
           {target

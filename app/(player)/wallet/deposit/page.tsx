@@ -44,7 +44,6 @@ export default function DepositPage() {
         className={styles.backLink}
       >
         <ArrowLeft />
-        Retour au portefeuille
       </Link>
     </div>
   );

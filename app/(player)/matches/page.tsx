@@ -4,6 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import {
+  ArrowLeft,
   ArrowRight,
   Clock3,
   History,
@@ -275,6 +276,9 @@ export default async function MatchesPage() {
 
   return (
     <div className={styles.page}>
+      <Link href="/dashboard" className="backArrow">
+        <ArrowLeft />
+      </Link>
       <header className={styles.heading}>
         <span className="eyebrow">
           Historique
