@@ -11,7 +11,7 @@ import {
   ShieldCheck
 } from "lucide-react";
 
-import { PaymentBadge } from "./PaymentBadges";
+import { PaymentBadge, PaymentMethodChip } from "./PaymentBadges";
 
 import {
   initiateDepositAction,
@@ -156,18 +156,13 @@ export default function DepositClient() {
         </label>
         <div className={styles.methodGrid}>
           {PAYMENT_METHODS.map((m) => (
-            <button
+            <PaymentMethodChip
               key={m.code}
-              type="button"
-              className={`${styles.methodChip} ${
-                method === m.code
-                  ? styles.methodChipActive
-                  : ""
-              }`}
+              method={m.code as "wave" | "orange_money" | "mtn" | "moov" | "djamo"}
+              label={m.label}
+              active={method === m.code}
               onClick={() => setMethod(m.code)}
-            >
-              {m.label}
-            </button>
+            />
           ))}
         </div>
         <input

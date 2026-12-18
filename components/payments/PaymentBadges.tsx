@@ -5,13 +5,29 @@ interface PaymentLogoProps {
   className?: string;
 }
 
-// Wave — logo officiel (vague bleue sur fond blanc)
+// Wave — logo pingouin officiel
 export function WaveLogo({ size = 22, className }: PaymentLogoProps) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className={className}>
       <rect width="48" height="48" rx="10" fill="#1DC3FF" />
-      <path d="M6 26 C12 20, 18 20, 24 26 S36 32, 42 26 L42 34 C36 40, 30 40, 24 34 S12 28, 6 34 Z" fill="#fff" />
-      <path d="M6 16 C12 10, 18 10, 24 16 S36 22, 42 16 L42 24 C36 30, 30 30, 24 24 S12 18, 6 24 Z" fill="#fff" opacity="0.7" />
+      {/* corps pingouin */}
+      <ellipse cx="24" cy="28" rx="11" ry="14" fill="#0A2E3A" />
+      {/* ventre blanc */}
+      <ellipse cx="24" cy="29" rx="7" ry="10" fill="#fff" />
+      {/* tete */}
+      <circle cx="24" cy="16" r="8" fill="#0A2E3A" />
+      {/* yeux */}
+      <circle cx="21" cy="15" r="2" fill="#fff" />
+      <circle cx="27" cy="15" r="2" fill="#fff" />
+      <circle cx="21" cy="15" r="1" fill="#000" />
+      <circle cx="27" cy="15" r="1" fill="#000" />
+      {/* bec orange */}
+      <path d="M22 18 L26 18 L24 21 Z" fill="#FF6600" />
+      {/* aile */}
+      <ellipse cx="14" cy="28" rx="4" ry="8" fill="#0A2E3A" transform="rotate(10 14 28)" />
+      {/* pieds orange */}
+      <ellipse cx="20" cy="42" rx="3" ry="2" fill="#FF6600" />
+      <ellipse cx="28" cy="42" rx="3" ry="2" fill="#FF6600" />
     </svg>
   );
 }
@@ -98,5 +114,53 @@ export function PaymentBadge({ method, label }: PaymentBadgeProps) {
       <Logo size={20} />
       {displayLabel}
     </span>
+  );
+}
+
+interface PaymentMethodChipProps {
+  method: "wave" | "orange_money" | "mtn" | "moov" | "djamo" | "card";
+  label?: string;
+  active?: boolean;
+  onClick?: () => void;
+}
+
+const CHIP_METHODS: Record<string, { logo: React.FC<PaymentLogoProps>; label: string; bg: string; color: string }> = {
+  wave: { logo: WaveLogo, label: "Wave", bg: "#1DC3FF", color: "#041B29" },
+  orange_money: { logo: OrangeMoneyLogo, label: "Orange Money", bg: "#FF6600", color: "#fff" },
+  mtn: { logo: MTNLogo, label: "MTN MoMo", bg: "#FFCC00", color: "#0B1420" },
+  moov: { logo: MoovLogo, label: "Moov Money", bg: "#0099CC", color: "#fff" },
+  djamo: { logo: CardLogo, label: "Djamo", bg: "#6C5CE7", color: "#fff" },
+  card: { logo: CardLogo, label: "Carte", bg: "#3d6bff", color: "#fff" },
+};
+
+export function PaymentMethodChip({ method, label, active, onClick }: PaymentMethodChipProps) {
+  const config = CHIP_METHODS[method] ?? CHIP_METHODS.card;
+  const Logo = config.logo;
+  const displayLabel = label ?? config.label;
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "8px",
+        padding: "8px 14px 8px 8px",
+        border: active ? "2px solid #29E879" : "1px solid rgba(255,255,255,0.2)",
+        borderRadius: "10px",
+        background: active ? "rgba(41,232,121,0.12)" : "rgba(14,21,48,0.6)",
+        color: active ? "#29E879" : "var(--text-soft, #DCE6F7)",
+        fontSize: "0.78rem",
+        fontWeight: "800",
+        cursor: "pointer",
+        whiteSpace: "nowrap",
+        boxShadow: active ? "0 0 14px rgba(41,232,121,0.35)" : "none",
+        transition: "all 160ms ease",
+      }}
+    >
+      <Logo size={24} />
+      {displayLabel}
+    </button>
   );
 }
