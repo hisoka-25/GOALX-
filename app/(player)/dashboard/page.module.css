@@ -17,20 +17,13 @@
   background:
     linear-gradient(
       105deg,
-      rgba(14, 21, 48, 0.96) 0%,
-      rgba(20, 29, 59, 0.9) 48%,
-      rgba(60, 20, 70, 0.72) 100%
+      rgba(6, 19, 77, 0.96) 0%,
+      rgba(8, 26, 99, 0.85) 48%,
+      rgba(10, 33, 122, 0.65) 100%
     ),
-    radial-gradient(
-      circle at 82% 45%,
-      rgba(255, 47, 208, 0.22),
-      transparent 34%
-    ),
-    radial-gradient(
-      circle at 12% 20%,
-      rgba(52, 216, 255, 0.22),
-      transparent 38%
-    );
+    url("/players-duel.webp");
+  background-size: cover;
+  background-position: 62% 16%;
   box-shadow: var(--shadow-card);
   overflow: hidden;
 }

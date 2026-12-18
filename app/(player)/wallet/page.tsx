@@ -361,7 +361,6 @@ export default async function WalletPage() {
             href="/wallet/deposit"
             className="button"
           >
-            <Plus />
             Recharger
           </Link>
 
@@ -369,7 +368,6 @@ export default async function WalletPage() {
             href="/wallet/withdraw"
             className="button button--secondary"
           >
-            <Minus />
             Retirer
           </Link>
         </div>
