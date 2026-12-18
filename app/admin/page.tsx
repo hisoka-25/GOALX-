@@ -8,6 +8,7 @@ import {
 } from "next/navigation";
 
 import {
+  ArrowLeft,
   Banknote,
   CheckCircle2,
   Clock3,
@@ -222,13 +223,22 @@ export default async function AdminPage() {
 
     return (
       <main className={styles.page}>
-      <Link
-        href="/admin/users"
-        className="button"
-      >
-        <Users />
-        Gérer les joueurs
-      </Link>
+      <div className={styles.topBar}>
+        <Link
+          href="/dashboard"
+          className={styles.backLink}
+        >
+          <ArrowLeft />
+          Retour
+        </Link>
+        <Link
+          href="/admin/users"
+          className="button"
+        >
+          <Users />
+          Gérer les joueurs
+        </Link>
+      </div>
       <header className={styles.heading}>
         <span className="eyebrow">
           Administration GOALX
