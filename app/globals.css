@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   /* Thème néon eFootball — bleu nuit + cyan + magenta */
   --background: #05060f;
@@ -383,3 +385,30 @@ h2 em {
     font-size: 1.5rem;
   }
   }
+
+/* ═══ Classes utilitaires landing AI Studio ═══ */
+.font-display {
+  font-family: 'Barlow Condensed', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+@keyframes pulse-highlight {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(41, 232, 121, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(41, 232, 121, 0.45), 0 0 26px rgba(41, 232, 121, 0.2);
+  }
+}
+
+.section-highlight-pulse {
+  animation: pulse-highlight 1.2s ease-out 1;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
