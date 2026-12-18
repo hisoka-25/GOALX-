@@ -230,20 +230,20 @@
 .stakes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: 8px;
 }
 
 .stake {
   position: relative;
-  min-height: 74px;
+  min-height: 48px;
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 10px;
+  border-radius: 8px;
+  padding: 8px 10px;
   overflow: hidden;
 
   display: flex;
   flex-direction: row;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
   gap: 5px;
 
@@ -270,26 +270,26 @@
 
 .stakeSelected {
   border-color: var(--primary);
-  background: rgba(52, 216, 255, 0.12);
+  background: rgba(41, 232, 121, 0.12);
   box-shadow:
-    0 0 22px rgba(52, 216, 255, 0.45),
-    inset 0 0 18px rgba(52, 216, 255, 0.08);
+    0 0 18px rgba(41, 232, 121, 0.35),
+    inset 0 0 12px rgba(41, 232, 121, 0.06);
 }
 
 .stakeSelected:hover:not(:disabled) {
   border-color: var(--primary);
-  background: rgba(52, 216, 255, 0.14);
+  background: rgba(41, 232, 121, 0.14);
 }
 
 .stakeSelected strong {
   color: var(--primary);
-  text-shadow: 0 0 12px rgba(52, 216, 255, 0.7);
+  text-shadow: 0 0 10px rgba(41, 232, 121, 0.6);
 }
 
 .stake > strong {
   font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 900;
+  font-size: 1rem;
+  font-weight: 800;
 }
 
 .stake > small {
@@ -787,11 +787,11 @@
   }
 
   .stakes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .stake {
-    min-height: 115px;
+    min-height: 48px;
   }
 
   .gain {
