@@ -70,12 +70,12 @@
 .walletHeader {
   position: relative;
   z-index: 2;
-  min-height: 230px;
+  min-height: 160px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 30px;
-  padding: 42px 48px;
+  padding: 28px 36px;
 }
 
 .walletHeader > div > span {
@@ -121,11 +121,11 @@
 }
 
 .balanceDetails > div {
-  min-height: 105px;
+  min-height: 72px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 22px 48px;
+  padding: 14px 36px;
 }
 
 .balanceDetails > div:first-child {
@@ -201,13 +201,13 @@
 }
 
 .transaction {
-  min-height: 92px;
+  min-height: 64px;
   display: grid;
   grid-template-columns: 46px minmax(0, 1fr) auto;
   align-items: center;
   gap: 15px;
   border-bottom: 1px solid #1f2c47;
-  padding: 17px 24px;
+  padding: 12px 24px;
   transition: background 160ms ease, padding 160ms ease;
 }
 
@@ -216,8 +216,8 @@
 }
 
 .transaction:hover {
-  padding-right: 28px;
-  padding-left: 28px;
+  padding-right: 26px;
+  padding-left: 26px;
   background: rgba(20, 29, 59, 0.72);
 }
 

@@ -32,9 +32,9 @@
 }
 
 .card {
-  padding: 26px;
+  padding: 18px;
   border: 1px solid var(--border-light);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--surface-light);
 }
 
