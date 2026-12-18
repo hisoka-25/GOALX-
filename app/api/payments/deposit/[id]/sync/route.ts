@@ -1,12 +1,17 @@
 import { NextResponse } from "next/server";
 
+import { getPaymentRequest } from "@/lib/payments/jeko-client";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 // Filet de sécurité : quand le joueur revient sur la page de retour après
 // paiement, le client interroge cette route. Si le dépôt est encore
-// PENDING/PROCESSING (webhook Jèko en retard), on force sa confirmation
-// via la fonction idempotente. Le webhook signé reste la source principale.
+// PENDING/PROCESSING (webhook Jèko en retard), on interroge Jèko pour
+// vérifier que le paiement a RÉELLEMENT abouti — et on ne crédite que
+// sur confirmation du prestataire. Le webhook signé reste la source
+// principale.
+// 🔒 SÉCURITÉ : ne JAMAIS créditer sans preuve de paiement chez Jèko
+// (l'ancienne version créditait sans vérifier = faille d'argent gratuit).
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -53,15 +58,59 @@ export async function GET(
     );
   }
 
-  // Le webhook Jèko crédite normalement. Au retour du joueur (page de
-  // succès), on force la confirmation par l'ID interne du dépôt : c'est
-  // 100 % fiable et idempotent (aucun double crédit), même si le webhook
-  // n'a pas transmis notre référence.
   if (
     deposit.status === "PENDING" ||
     deposit.status === "PROCESSING"
   ) {
     const admin = createAdminClient();
+
+    // 🔒 On demande à Jèko si le paiement a abouti.
+    // Aucune confirmation → aucun crédit (fail-safe).
+    const { data: fullDeposit } = await admin
+      .from("deposits")
+      .select(
+        "id, status, amount, geniuspay_reference"
+      )
+      .eq("id", depositId)
+      .maybeSingle();
+
+    let paid = false;
+
+    if (fullDeposit?.geniuspay_reference) {
+      try {
+        const payment = await getPaymentRequest(
+          fullDeposit.geniuspay_reference
+        );
+
+        const paymentStatus = String(
+          payment?.status ?? ""
+        ).toLowerCase();
+
+        paid =
+          paymentStatus === "success" ||
+          paymentStatus === "completed";
+      } catch (error) {
+        // Jèko injoignable ou endpoint inconnu :
+        // on ne crédite PAS et on trace pour corriger.
+        console.error(
+          "GOALX_SYNC_JEKO_CHECK_FAILED",
+          error
+        );
+      }
+    }
+
+    if (!paid) {
+      return NextResponse.json({
+        success: true,
+        deposit: {
+          id: deposit.id,
+          status: deposit.status,
+          amount: Number(deposit.amount)
+        },
+        message:
+          "Paiement en cours de vérification auprès de Jèko. Si tu as payé, ton compte sera crédité dans quelques instants."
+      });
+    }
 
     await admin.rpc("confirm_deposit_by_id", {
       requested_deposit_id: depositId

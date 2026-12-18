@@ -126,23 +126,43 @@ export async function POST(
             ""
           );
 
-          await admin
-            .from("deposits")
-            .update({
-              status: "COMPLETED",
-              provider: "jeko",
-              geniuspay_reference:
-                tx.id || jekoRequestId,
-              completed_at: new Date().toISOString()
-            })
-            .eq("id", depositId)
-            .eq("status", "PENDING");
+          // ⚠️ ORDRE CRITIQUE : créditer AVANT toute autre
+          // écriture. L'ancien code marquait le dépôt COMPLETED
+          // en premier (avec une colonne inexistante), donc le
+          // crédit ne se faisait jamais. confirm_deposit_by_id
+          // fait tout, atomiquement et idempotemment :
+          // portefeuille crédité + statut COMPLETED + horodatage.
+          const {
+            error: confirmError
+          } = await admin.rpc(
+            "confirm_deposit_by_id",
+            {
+              requested_deposit_id:
+                depositId
+            }
+          );
 
-          await admin.rpc("confirm_deposit", {
-            reference: String(depositId),
-            provider_status: "COMPLETED",
-            payment_method: tx.paymentMethod ?? "jeko"
-          });
+          if (confirmError) {
+            console.error(
+              "GOALX_WEBHOOK_CONFIRM_DEPOSIT_FAILED",
+              {
+                depositId,
+                error: confirmError.message
+              }
+            );
+          }
+
+          // Métadonnées (colonnes existantes uniquement).
+          if (tx.paymentMethod) {
+            await admin
+              .from("deposits")
+              .update({
+                payment_method:
+                  tx.paymentMethod
+              })
+              .eq("id", depositId)
+              .eq("status", "COMPLETED");
+          }
         } else {
           // 2) On retrouve le dépôt par l'ID de demande Jèko stocké.
           //    Essaie successivement l'id de transaction puis l'id de requête.
