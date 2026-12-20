@@ -26,7 +26,7 @@ export default async function TournamentsPage() {
   const { data: tournaments } = await supabase
     .from("tournaments")
     .select("*")
-    .neq("status", "CANCELLED")
+    .in("status", ["REGISTRATION", "IN_PROGRESS"])
     .order("created_at", { ascending: false });
 
   const { data: wallet } = await supabase
