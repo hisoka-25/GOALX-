@@ -58,7 +58,10 @@ export async function POST(request: Request) {
     // Si l'inscription échoue, supprimer le tournoi
     const admin = createAdminClient();
     await admin.from("tournaments").delete().eq("id", tournamentId);
-    return NextResponse.json({ message: "Erreur lors de l'inscription du créateur" }, { status: 500 });
+    return NextResponse.json(
+      { message: `Erreur inscription: ${joinError.message}` },
+      { status: 500 }
+    );
   }
 
   const joinRes = result as { success?: boolean; message?: string };
