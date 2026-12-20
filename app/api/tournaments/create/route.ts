@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "Mise invalide (minimum 500, par 500)" }, { status: 400 });
   }
 
-  // Vérifier le solde
+  // Vérifier le solde avant de créer
   const { data: wallet } = await supabase
     .from("wallets")
     .select("available_balance")
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "Solde insuffisant" }, { status: 400 });
   }
 
-  // Créer le tournoi via RPC
+  // Créer le tournoi via RPC (génère le code)
   const { data: tournamentId, error: createError } = await supabase
     .rpc("create_tournament", {
       p_name: name.trim(),
@@ -48,47 +48,28 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "Erreur lors de la création" }, { status: 500 });
   }
 
-  const admin = createAdminClient();
-
-  // Débiter le portefeuille
-  const newBalance = Number(wallet.available_balance) - entry_fee;
-  const { data: walletFull, error: walletError } = await admin
-    .from("wallets")
-    .update({ available_balance: newBalance })
-    .eq("user_id", user.id)
-    .select("id")
-    .single();
-
-  if (walletError) {
-    return NextResponse.json({ message: "Erreur lors du débit" }, { status: 500 });
-  }
-
-  // Transaction
-  await admin.from("wallet_transactions").insert({
-    wallet_id: walletFull.id,
-    transaction_type: "TOURNAMENT_ENTRY",
-    amount: -entry_fee,
-    balance_after: newBalance,
-    description: `Création tournoi : ${name}`
+  // Inscrire le créateur atomiquement (débit + inscription en 1 transaction)
+  const { data: result, error: joinError } = await supabase.rpc("join_tournament", {
+    p_tournament_id: tournamentId,
+    p_user_id: user.id
   });
 
-  // Inscrire le créateur automatiquement
-  const { error: joinError } = await admin
-    .from("tournament_players")
-    .insert({
-      tournament_id: tournamentId,
-      user_id: user.id
-    });
-
   if (joinError) {
-    // Recréditer
-    await admin.from("wallets")
-      .update({ available_balance: Number(wallet.available_balance) })
-      .eq("user_id", user.id);
-    return NextResponse.json({ message: "Erreur lors de l'inscription" }, { status: 500 });
+    // Si l'inscription échoue, supprimer le tournoi
+    const admin = createAdminClient();
+    await admin.from("tournaments").delete().eq("id", tournamentId);
+    return NextResponse.json({ message: "Erreur lors de l'inscription du créateur" }, { status: 500 });
+  }
+
+  const joinRes = result as { success?: boolean; message?: string };
+  if (!joinRes?.success) {
+    const admin = createAdminClient();
+    await admin.from("tournaments").delete().eq("id", tournamentId);
+    return NextResponse.json({ message: joinRes?.message || "Erreur" }, { status: 400 });
   }
 
   // Récupérer le code
+  const admin = createAdminClient();
   const { data: tournament } = await admin
     .from("tournaments")
     .select("code")
