@@ -5,60 +5,52 @@ interface PaymentLogoProps {
   className?: string;
 }
 
-// Wave — logo pingouin officiel
+// Wave — vrai logo officiel (pingouin bleu)
 export function WaveLogo({ size = 22, className }: PaymentLogoProps) {
   return (
+    <img
+      src="/payment-logos/wave-icon-official.png"
+      alt="Wave"
+      width={size}
+      height={size}
+      style={{ objectFit: "contain", borderRadius: "22%" }}
+      className={className}
+    />
+  );
+}
+
+// Orange Money — vrai logo officiel
+export function OrangeMoneyLogo({ size = 22, className }: PaymentLogoProps) {
+  return (
+    <img
+      src="/payment-logos/orange-money-icon-official.png"
+      alt="Orange Money"
+      width={size}
+      height={size}
+      style={{ objectFit: "contain", borderRadius: "22%" }}
+      className={className}
+    />
+  );
+}
+
+// MTN MoMo — vrai logo officiel
+export function MTNLogo({ size = 22, className }: PaymentLogoProps) {
+  return (
+    <img
+      src="/payment-logos/mtn-momo-icon-official.png"
+      alt="MTN MoMo"
+      width={size}
+      height={size}
+      style={{ objectFit: "contain", borderRadius: "22%" }}
+      className={className}
+    />
+  );
+}
+
+// Moov Money — logo bleu
+export function MoovLogo({ size = 22, className }: PaymentLogoProps) {
+  return (
     <svg width={size} height={size} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className={className}>
-      <rect width="48" height="48" rx="10" fill="#1DC3FF" />
-      {/* corps pingouin */}
-      <ellipse cx="24" cy="28" rx="11" ry="14" fill="#0A2E3A" />
-      {/* ventre blanc */}
-      <ellipse cx="24" cy="29" rx="7" ry="10" fill="#fff" />
-      {/* tete */}
-      <circle cx="24" cy="16" r="8" fill="#0A2E3A" />
-      {/* yeux */}
-      <circle cx="21" cy="15" r="2" fill="#fff" />
-      <circle cx="27" cy="15" r="2" fill="#fff" />
-      <circle cx="21" cy="15" r="1" fill="#000" />
-      <circle cx="27" cy="15" r="1" fill="#000" />
-      {/* bec orange */}
-      <path d="M22 18 L26 18 L24 21 Z" fill="#FF6600" />
-      {/* aile */}
-      <ellipse cx="14" cy="28" rx="4" ry="8" fill="#0A2E3A" transform="rotate(10 14 28)" />
-      {/* pieds orange */}
-      <ellipse cx="20" cy="42" rx="3" ry="2" fill="#FF6600" />
-      <ellipse cx="28" cy="42" rx="3" ry="2" fill="#FF6600" />
-    </svg>
-  );
-}
-
-// Orange Money — logo officiel (carré orange avec OM)
-export function OrangeMoneyLogo({ size = 22 }: PaymentLogoProps) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect width="48" height="48" rx="10" fill="#FF6600" />
-      <text x="24" y="32" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="18" fontWeight="900" fill="#fff">OM</text>
-    </svg>
-  );
-}
-
-// MTN MoMo — logo officiel (jaune avec motif)
-export function MTNLogo({ size = 22 }: PaymentLogoProps) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect width="48" height="48" rx="10" fill="#FFCC00" />
-      <ellipse cx="24" cy="18" rx="14" ry="6" fill="#000" opacity="0.85" />
-      <ellipse cx="24" cy="18" rx="14" ry="6" fill="none" stroke="#FFCC00" strokeWidth="2" />
-      <rect x="16" y="24" width="16" height="3" fill="#000" opacity="0.85" />
-      <text x="24" y="40" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="9" fontWeight="900" fill="#000">MoMo</text>
-    </svg>
-  );
-}
-
-// Moov Money — logo officiel (bleu)
-export function MoovLogo({ size = 22 }: PaymentLogoProps) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <rect width="48" height="48" rx="10" fill="#0099CC" />
       <text x="24" y="32" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="16" fontWeight="900" fill="#fff">Moov</text>
     </svg>
@@ -66,9 +58,9 @@ export function MoovLogo({ size = 22 }: PaymentLogoProps) {
 }
 
 // Carte bancaire
-export function CardLogo({ size = 22 }: PaymentLogoProps) {
+export function CardLogo({ size = 22, className }: PaymentLogoProps) {
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className={className}>
       <rect width="48" height="48" rx="10" fill="#3d6bff" />
       <rect x="10" y="16" width="28" height="18" rx="3" fill="none" stroke="#fff" strokeWidth="2" />
       <rect x="10" y="20" width="28" height="4" fill="#fff" opacity="0.8" />
