@@ -74,6 +74,7 @@ export function MatchRoomClient(props: Props) {
   const opponent = isPlayerOne ? props.playerTwo : props.playerOne;
   const alreadyAccepted = isPlayerOne ? props.playerOneAccepted : props.playerTwoAccepted;
   const potentialGain = Math.floor(props.stake * 2 * (100 - props.commissionRate) / 100);
+  const isTournamentMatch = props.stake === 0;
 
   // Celui qui envoie l'invitation eFootball est déterminé par le serveur
   // (hôte du match amical). playerOne = le joueur qui attendait / créateur.
@@ -212,8 +213,8 @@ export function MatchRoomClient(props: Props) {
         </div>
         <div className={styles.matchInformation}>
           <div><Gamepad2 /><span>Mode</span><strong>{modeLabel(props.gameMode)}</strong></div>
-          <div><Swords /><span>Mise</span><strong>{credits(props.stake)} FCFA</strong></div>
-          <div><Trophy /><span>Gain potentiel</span><strong>{credits(potentialGain)} FCFA</strong></div>
+          <div><Swords /><span>{isTournamentMatch ? "Type" : "Mise"}</span><strong>{isTournamentMatch ? "Tournoi" : `${credits(props.stake)} FCFA`}</strong></div>
+          <div><Trophy /><span>{isTournamentMatch ? "Enjeu" : "Gain potentiel"}</span><strong>{isTournamentMatch ? "Qualification" : `${credits(potentialGain)} FCFA`}</strong></div>
         </div>
       </section>
 
@@ -388,9 +389,11 @@ export function MatchRoomClient(props: Props) {
           <span>Verdict final</span>
           <h2>{status === "UNFINISHED" ? "MATCH INACHEVÉ" : props.winnerId === props.currentUserId ? "VICTOIRE" : "DÉFAITE"}</h2>
           {props.detectedScore && <strong>Score détecté : {props.detectedScore}</strong>}
-          <p>{props.verdictExplanation ?? (status === "UNFINISHED" ? "Chaque joueur récupère sa mise." : "Le résultat a été validé.")}</p>
-          {status === "COMPLETED" && props.winnerId === props.currentUserId && <div className={styles.payout}>+{credits(potentialGain)} FCFA</div>}
-          {status === "UNFINISHED" && <div className={styles.payout}>Mise restituée</div>}
+          <p>{props.verdictExplanation ?? (status === "UNFINISHED" ? (isTournamentMatch ? "Match à refaire." : "Chaque joueur récupère sa mise.") : "Le résultat a été validé.")}</p>
+          {status === "COMPLETED" && props.winnerId === props.currentUserId && !isTournamentMatch && <div className={styles.payout}>+{credits(potentialGain)} FCFA</div>}
+          {status === "COMPLETED" && props.winnerId === props.currentUserId && isTournamentMatch && <div className={styles.payout}>Qualifié au tour suivant</div>}
+          {status === "UNFINISHED" && !isTournamentMatch && <div className={styles.payout}>Mise restituée</div>}
+          {status === "UNFINISHED" && isTournamentMatch && <div className={styles.payout}>Match à refaire</div>}
           {props.verdict && <small>Décision : {props.verdict}</small>}
         </section>
       )}
