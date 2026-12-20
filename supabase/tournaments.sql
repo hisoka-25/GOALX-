@@ -103,14 +103,18 @@ create policy "tournois_players_delete_own" on public.tournament_players
 -- ── Fonction : calculer la cagnotte du tournoi ──
 create or replace function public.get_tournament_pot(tournament_uuid uuid)
 returns bigint
-language sql
+language plpgsql
 security definer
 set search_path = ''
 as $$
-  select count(*) * t.entry_fee
-  from public.tournament_players tp
-  join public.tournaments t on t.id = tp.tournament_id
-  where tp.tournament_id = tournament_uuid;
+declare
+  fee bigint;
+  cnt int;
+begin
+  select entry_fee into fee from public.tournaments where id = tournament_uuid;
+  select count(*) into cnt from public.tournament_players where tournament_id = tournament_uuid;
+  return cnt * fee;
+end;
 $$;
 
 grant execute on function public.get_tournament_pot(uuid) to authenticated;
@@ -290,6 +294,7 @@ declare
   tourney public.tournaments%rowtype;
   winner_wallet_id uuid;
   pot_amount bigint;
+  cnt int;
   new_balance bigint;
 begin
   select * into tourney from public.tournaments where id = tournament_uuid;
@@ -304,9 +309,10 @@ begin
   end if;
 
   -- Calculer la cagnotte
-  select count(*) * tourney.entry_fee into pot_amount
+  select count(*) into cnt
   from public.tournament_players
   where tournament_id = tournament_uuid;
+  pot_amount := cnt * tourney.entry_fee;
 
   -- Créditer le gagnant
   select id into winner_wallet_id
