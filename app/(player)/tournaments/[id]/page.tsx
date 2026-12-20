@@ -126,9 +126,11 @@ export default async function TournamentDetailPage({
           max_players: tournament.max_players,
           entry_fee: tournament.entry_fee,
           current_round: tournament.current_round,
-          code: tournament.code
+          code: tournament.code,
+          created_by: tournament.created_by
         }}
         playerCount={playerCount}
+        currentUserId={user.id}
         registered={!!myEntry}
         availableBalance={wallet ? Number(wallet.available_balance) : 0}
         participants={participants}

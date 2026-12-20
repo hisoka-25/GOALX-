@@ -14,6 +14,7 @@ interface TournamentDetailClientProps {
     entry_fee: number;
     current_round: number;
     code?: string | null;
+    created_by?: string | null;
   };
   playerCount: number;
   registered: boolean;
@@ -32,6 +33,7 @@ interface TournamentDetailClientProps {
     player2_name: string | null;
     winner_name: string | null;
   }[];
+  currentUserId?: string;
 }
 
 export default function TournamentDetailClient({
@@ -40,13 +42,37 @@ export default function TournamentDetailClient({
   registered: initialRegistered,
   availableBalance,
   participants,
-  rounds
+  rounds,
+  currentUserId
 }: TournamentDetailClientProps) {
   const router = useRouter();
   const [registered, setRegistered] = useState(initialRegistered);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [startingMatch, setStartingMatch] = useState<string | null>(null);
+  const [cancelling, setCancelling] = useState(false);
+
+  const isCreator = tournament.created_by === currentUserId;
+  const hasPlayedMatches = rounds.some(r => r.status === "COMPLETED");
+  const canCancel = isCreator && !hasPlayedMatches && tournament.status !== "CANCELLED" && tournament.status !== "COMPLETED";
+
+  async function handleCancel() {
+    if (!confirm("Annuler ce tournoi ? Tous les joueurs seront remboursés.")) return;
+    setCancelling(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/tournaments/${tournament.id}/cancel`, { method: "POST" });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.message || "Erreur");
+      } else {
+        router.push("/tournaments");
+      }
+    } catch {
+      setError("Erreur de connexion");
+    }
+    setCancelling(false);
+  }
 
   async function handleStartMatch(roundId: string) {
     setStartingMatch(roundId);
@@ -148,6 +174,44 @@ export default function TournamentDetailClient({
       {error && (
         <div className="form-message form-message--error" style={{ marginBottom: "16px" }}>
           {error}
+        </div>
+      )}
+
+      {/* Bouton annuler pour le créateur */}
+      {canCancel && (
+        <div style={{ marginBottom: "20px" }}>
+          <button
+            onClick={handleCancel}
+            disabled={cancelling}
+            style={{
+              padding: "10px 20px",
+              border: "1px solid rgba(255,82,82,0.4)",
+              borderRadius: "8px",
+              background: "rgba(255,82,82,0.08)",
+              color: "#FF5252",
+              fontSize: "0.78rem",
+              fontWeight: 700,
+              cursor: "pointer",
+              textTransform: "uppercase",
+              transition: "all 160ms ease"
+            }}
+          >
+            {cancelling ? "Annulation…" : "Annuler le tournoi"}
+          </button>
+        </div>
+      )}
+
+      {isCreator && hasPlayedMatches && tournament.status !== "COMPLETED" && tournament.status !== "CANCELLED" && (
+        <div style={{
+          padding: "10px 14px",
+          border: "1px solid var(--border)",
+          borderRadius: "8px",
+          background: "rgba(14,21,48,0.6)",
+          marginBottom: "20px",
+          fontSize: "0.78rem",
+          color: "var(--muted)"
+        }}>
+          ⚠️ L'annulation n'est plus possible : des matchs ont déjà été joués.
         </div>
       )}
 
