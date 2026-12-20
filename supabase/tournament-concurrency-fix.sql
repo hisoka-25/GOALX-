@@ -46,22 +46,20 @@ begin
     return json_build_object('success', false, 'message', 'Les inscriptions sont fermées');
   end if;
 
-  -- Vérifier si déjà inscrit (avec verrou sur la table)
+  -- Vérifier si déjà inscrit
   select exists(
     select 1 from public.tournament_players
     where tournament_id = p_tournament_id and user_id = p_user_id
-    for update
   ) into already_in;
 
   if already_in then
     return json_build_object('success', false, 'message', 'Déjà inscrit');
   end if;
 
-  -- Compter les inscrits (avec verrou)
+  -- Compter les inscrits (sans FOR UPDATE sur un aggregate)
   select count(*) into current_count
   from public.tournament_players
-  where tournament_id = p_tournament_id
-  for update;
+  where tournament_id = p_tournament_id;
 
   if current_count >= tourney.max_players then
     return json_build_object('success', false, 'message', 'Tournoi complet');

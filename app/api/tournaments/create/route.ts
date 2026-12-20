@@ -59,7 +59,7 @@ export async function POST(request: Request) {
     const admin = createAdminClient();
     await admin.from("tournaments").delete().eq("id", tournamentId);
     return NextResponse.json(
-      { message: `Erreur inscription: ${joinError.message}` },
+      { message: joinError.message || "Erreur lors de l'inscription" },
       { status: 500 }
     );
   }
