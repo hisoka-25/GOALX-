@@ -263,8 +263,9 @@ export default function TournamentListClient({
           </div>
 
           <div style={{ fontSize: "0.8rem", color: "var(--text-soft)" }}>
-            Cagnotte max : <strong style={{ color: "var(--primary)" }}>{new Intl.NumberFormat("fr-FR").format(maxPlayers * entryFee)} F</strong>
-            {" • "}Ta mise : <strong>{new Intl.NumberFormat("fr-FR").format(entryFee)} F</strong>
+            Cagnotte : <strong style={{ color: "var(--primary)" }}>{new Intl.NumberFormat("fr-FR").format(maxPlayers * entryFee)} F</strong>
+            {" • "}Le gagnant reçoit <strong style={{ color: "var(--primary)" }}>{new Intl.NumberFormat("fr-FR").format(Math.round(maxPlayers * entryFee * 0.8))} F</strong> (80%)
+            {" • "}Mise : <strong>{new Intl.NumberFormat("fr-FR").format(entryFee)} F</strong>
             {" • "}Solde : <strong>{new Intl.NumberFormat("fr-FR").format(availableBalance)} F</strong>
           </div>
 
@@ -369,7 +370,7 @@ export default function TournamentListClient({
                    t.status === "COMPLETED" ? "TERMINÉ" : "ANNULÉ"}
                 </span>
                 <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--primary)" }}>
-                  {new Intl.NumberFormat("fr-FR").format(t.pot)} F
+                  Gagnant : {new Intl.NumberFormat("fr-FR").format(Math.round(t.pot * 0.8))} F
                 </span>
               </div>
 
