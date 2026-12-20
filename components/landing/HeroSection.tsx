@@ -1,5 +1,6 @@
 import { Gamepad2, Lock } from "lucide-react";
 import type { GoalxActionId } from "@/lib/landing-data";
+import { PaymentBadge } from "@/components/payments/PaymentBadges";
 
 interface HeroSectionProps {
   onStartDuel: (actionId: GoalxActionId) => void;
@@ -55,16 +56,9 @@ export function HeroSection({ onStartDuel }: HeroSectionProps) {
             className="mt-3 flex flex-wrap items-center gap-2 sm:mt-3.5 sm:gap-2.5"
             aria-label="Moyens de paiement acceptés : Wave, MTN MoMo, Orange Money"
           >
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-white/30 bg-[#1DC3FF] px-2.5 py-1 text-[11.5px] font-extrabold text-[#041B29] shadow-[0_3px_12px_rgba(4,11,40,0.55)] sm:text-[12px]">
-              <span className="inline-block h-2 w-2 rounded-full bg-white" aria-hidden="true" />
-              Wave
-            </span>
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-[#FFF2A6]/50 bg-[#FFCC00] px-2.5 py-1 text-[11.5px] font-black text-[#0B1420] shadow-[0_3px_12px_rgba(4,11,40,0.55)] sm:text-[12px]">
-              MTN MoMo
-            </span>
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-white/25 bg-[#FF6600] px-2.5 py-1 text-[11.5px] font-extrabold text-white shadow-[0_3px_12px_rgba(4,11,40,0.55)] sm:text-[12px]">
-              Orange Money
-            </span>
+            <PaymentBadge method="wave" />
+            <PaymentBadge method="orange_money" />
+            <PaymentBadge method="mtn" />
           </div>
         </div>
       </div>
