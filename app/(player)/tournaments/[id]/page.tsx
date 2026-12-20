@@ -118,7 +118,15 @@ export default async function TournamentDetailPage({
       </Link>
 
       <TournamentDetailClient
-        tournament={tournament}
+        tournament={{
+          id: tournament.id,
+          name: tournament.name,
+          status: tournament.status,
+          max_players: tournament.max_players,
+          entry_fee: tournament.entry_fee,
+          current_round: tournament.current_round,
+          code: tournament.code
+        }}
         playerCount={playerCount}
         registered={!!myEntry}
         availableBalance={wallet ? Number(wallet.available_balance) : 0}

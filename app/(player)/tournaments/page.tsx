@@ -3,39 +3,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
-import {
-  ArrowLeft,
-  Crown,
-  Swords,
-  Trophy,
-  Users
-} from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
+import TournamentListClient from "@/components/tournaments/TournamentListClient";
 import { createClient } from "@/lib/supabase/server";
 
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Tournois",
-  description: "Participe aux tournois GOALX et remporte la cagnotte."
-};
-
-type Tournament = {
-  id: string;
-  name: string;
-  status: string;
-  max_players: number;
-  entry_fee: number;
-  current_round: number;
-  winner_id: string | null;
-  created_at: string;
+  description: "Crée ou rejoins un tournoi GOALX."
 };
 
 export default async function TournamentsPage() {
   const supabase = await createClient();
 
   const { data: { user }, error } = await supabase.auth.getUser();
-
   if (error || !user) {
     redirect("/login");
   }
@@ -43,10 +26,14 @@ export default async function TournamentsPage() {
   const { data: tournaments } = await supabase
     .from("tournaments")
     .select("*")
-    .order("created_at", { ascending: false })
-    .returns<Tournament[]>();
+    .order("created_at", { ascending: false });
 
-  // Comer les participants par tournoi
+  const { data: wallet } = await supabase
+    .from("wallets")
+    .select("available_balance")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
   const tournamentsWithCount = await Promise.all(
     (tournaments ?? []).map(async (t) => {
       const { count } = await supabase
@@ -54,7 +41,6 @@ export default async function TournamentsPage() {
         .select("*", { count: "exact", head: true })
         .eq("tournament_id", t.id);
 
-      // Vérifier si le joueur est déjà inscrit
       const { data: myEntry } = await supabase
         .from("tournament_players")
         .select("id")
@@ -62,7 +48,6 @@ export default async function TournamentsPage() {
         .eq("user_id", user.id)
         .maybeSingle();
 
-      // Si terminé, récupérer le gagnant
       let winnerName: string | null = null;
       if (t.status === "COMPLETED" && t.winner_id) {
         const { data: winnerProfile } = await supabase
@@ -74,11 +59,16 @@ export default async function TournamentsPage() {
       }
 
       return {
-        ...t,
+        id: t.id,
+        name: t.name,
+        status: t.status,
+        max_players: t.max_players,
+        entry_fee: t.entry_fee,
         player_count: count ?? 0,
         registered: !!myEntry,
         winner_name: winnerName,
-        pot: (count ?? 0) * t.entry_fee
+        pot: (count ?? 0) * t.entry_fee,
+        code: t.code
       };
     })
   );
@@ -90,93 +80,20 @@ export default async function TournamentsPage() {
       </Link>
 
       <header className={styles.heading}>
-        <span className="eyebrow">
-          <Trophy /> Compétition
-        </span>
+        <span className="eyebrow">Compétition</span>
         <h1>
-          TOURNOIS{" "}
-          <em>GOALX.</em>
+          TOURNOIS <em>GOALX.</em>
         </h1>
         <p>
-          Affronte plusieurs joueurs en élimination directe.
-          Le gagnant de la finale remporte toute la cagnotte.
+          Crée un tournoi et partage le code, ou rejoins-en un avec un code.
+          Élimination directe — le gagnant prend la cagnotte.
         </p>
       </header>
 
-      {tournamentsWithCount.length === 0 ? (
-        <div className={styles.emptyState}>
-          <Swords />
-          <h2>Aucun tournoi pour le moment</h2>
-          <p>
-            Les tournois sont organisés régulièrement.
-            Reviens vite pour participer au prochain !
-          </p>
-        </div>
-      ) : (
-        <div className={styles.grid}>
-          {tournamentsWithCount.map((t) => (
-            <article key={t.id} className={styles.card}>
-              <div className={styles.cardTop}>
-                <span className={
-                  t.status === "REGISTRATION" ? styles.badgeReg :
-                  t.status === "IN_PROGRESS" ? styles.badgeLive :
-                  t.status === "COMPLETED" ? styles.badgeDone :
-                  styles.badgeCancel
-                }>
-                  {t.status === "REGISTRATION" && "INSCRIPTIONS"}
-                  {t.status === "IN_PROGRESS" && "EN COURS"}
-                  {t.status === "COMPLETED" && "TERMINÉ"}
-                  {t.status === "CANCELLED" && "ANNULÉ"}
-                </span>
-                <span className={styles.pot}>
-                  Cagnotte : {new Intl.NumberFormat("fr-FR").format(t.pot)} F
-                </span>
-              </div>
-
-              <h2 className={styles.cardTitle}>{t.name}</h2>
-
-              <div className={styles.cardInfo}>
-                <div>
-                  <Users />
-                  <span>{t.player_count} / {t.max_players}</span>
-                </div>
-                <div>
-                  <Swords />
-                  <span>Entrée : {new Intl.NumberFormat("fr-FR").format(t.entry_fee)} F</span>
-                </div>
-              </div>
-
-              {t.status === "COMPLETED" && t.winner_name && (
-                <div className={styles.winnerBar}>
-                  <Crown />
-                  <span>Gagnant : <strong>{t.winner_name}</strong></span>
-                </div>
-              )}
-
-              {t.status === "REGISTRATION" && (
-                <Link
-                  href={`/tournaments/${t.id}`}
-                  className={`button ${t.registered ? styles.registeredBtn : ""}`}
-                >
-                  {t.registered ? "Inscrit ✓" : "S'inscrire"}
-                </Link>
-              )}
-
-              {t.status === "IN_PROGRESS" && (
-                <Link href={`/tournaments/${t.id}`} className="button">
-                  Voir le bracket
-                </Link>
-              )}
-
-              {t.status === "COMPLETED" && (
-                <Link href={`/tournaments/${t.id}`} className="button">
-                  Résultats
-                </Link>
-              )}
-            </article>
-          ))}
-        </div>
-      )}
+      <TournamentListClient
+        tournaments={tournamentsWithCount}
+        availableBalance={wallet ? Number(wallet.available_balance) : 0}
+      />
     </div>
   );
 }

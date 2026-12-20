@@ -12,6 +12,7 @@ interface TournamentDetailClientProps {
     max_players: number;
     entry_fee: number;
     current_round: number;
+    code?: string | null;
   };
   playerCount: number;
   registered: boolean;
@@ -93,6 +94,32 @@ export default function TournamentDetailClient({
           </span>
         </div>
       </header>
+
+      {/* Code à partager */}
+      {tournament.code && tournament.status === "REGISTRATION" && (
+        <div style={{
+          padding: "16px 20px",
+          border: "2px solid rgba(41,232,121,0.4)",
+          borderRadius: "12px",
+          background: "rgba(41,232,121,0.08)",
+          marginBottom: "20px",
+          textAlign: "center"
+        }}>
+          <p style={{ margin: 0, fontSize: "0.78rem", color: "var(--text-soft)", marginBottom: "6px" }}>
+            Partage ce code pour inviter des joueurs :
+          </p>
+          <p style={{
+            margin: 0,
+            fontFamily: "var(--font-display)",
+            fontSize: "1.8rem",
+            fontWeight: 800,
+            letterSpacing: "0.15em",
+            color: "var(--primary)"
+          }}>
+            {tournament.code}
+          </p>
+        </div>
+      )}
 
       {error && (
         <div className="form-message form-message--error" style={{ marginBottom: "16px" }}>
