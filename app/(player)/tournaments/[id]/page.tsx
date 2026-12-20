@@ -106,6 +106,7 @@ export default async function TournamentDetailPage({
     player2_id: r.player2_id,
     winner_id: r.winner_id,
     status: r.status,
+    match_id: r.match_id,
     player1_name: r.player1_id ? (playerNames[r.player1_id] ?? "—") : null,
     player2_name: r.player2_id ? (playerNames[r.player2_id] ?? "—") : null,
     winner_name: r.winner_id ? (playerNames[r.winner_id] ?? null) : null

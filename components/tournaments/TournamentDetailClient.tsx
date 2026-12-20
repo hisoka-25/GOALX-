@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Crown, Swords, Trophy, Users } from "lucide-react";
 
 interface TournamentDetailClientProps {
@@ -26,6 +27,7 @@ interface TournamentDetailClientProps {
     player2_id: string | null;
     winner_id: string | null;
     status: string;
+    match_id: string | null;
     player1_name: string | null;
     player2_name: string | null;
     winner_name: string | null;
@@ -44,6 +46,28 @@ export default function TournamentDetailClient({
   const [registered, setRegistered] = useState(initialRegistered);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [startingMatch, setStartingMatch] = useState<string | null>(null);
+
+  async function handleStartMatch(roundId: string) {
+    setStartingMatch(roundId);
+    setError(null);
+    try {
+      const res = await fetch(`/api/tournaments/${tournament.id}/start-match`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ round_id: roundId })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.message || "Erreur");
+      } else if (data.match_id) {
+        router.push(`/matches/${data.match_id}`);
+      }
+    } catch {
+      setError("Erreur de connexion");
+    }
+    setStartingMatch(null);
+  }
 
   const totalRounds = tournament.max_players === 4 ? 2 : tournament.max_players === 8 ? 3 : 4;
   const roundLabels = tournament.max_players === 16
@@ -216,11 +240,25 @@ export default function TournamentDetailClient({
                         {m.winner_id === m.player2_id && <Crown style={{ width: 14, height: 14, color: "#F5C418" }} />}
                       </div>
                       {m.status === "READY" && (
-                        <span style={{ fontSize: "0.6rem", color: "var(--primary)", fontWeight: 700, textTransform: "uppercase" }}>
-                          Match prêt
-                        </span>
+                        <button
+                          onClick={() => handleStartMatch(m.id)}
+                          disabled={startingMatch === m.id}
+                          className="button"
+                          style={{ minHeight: "34px", fontSize: "0.68rem", marginTop: "4px" }}
+                        >
+                          {startingMatch === m.id ? "Création…" : "Jouer le match"}
+                        </button>
                       )}
-                      {m.status === "IN_PROGRESS" && (
+                      {m.status === "IN_PROGRESS" && m.match_id && (
+                        <Link
+                          href={`/matches/${m.match_id}`}
+                          className="button"
+                          style={{ minHeight: "34px", fontSize: "0.68rem", marginTop: "4px", textAlign: "center" }}
+                        >
+                          Voir le match
+                        </Link>
+                      )}
+                      {m.status === "IN_PROGRESS" && !m.match_id && (
                         <span style={{ fontSize: "0.6rem", color: "#FFCC00", fontWeight: 700, textTransform: "uppercase" }}>
                           En cours
                         </span>
