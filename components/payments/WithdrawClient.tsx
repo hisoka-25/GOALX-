@@ -21,10 +21,10 @@ import {
 import styles from "./WithdrawClient.module.css";
 
 const QUICK_AMOUNTS = [
+  1_000,
   2_000,
   5_000,
-  10_000,
-  20_000
+  10_000
 ];
 
 const INITIAL_STATE: WithdrawState = {
@@ -63,8 +63,8 @@ export default function WithdrawClient({
   // Palier de 500 : règle métier volontaire (voir actions.ts).
   const amountValid =
     Number.isFinite(effectiveAmount) &&
-    effectiveAmount >= 2000 &&
-    effectiveAmount % 500 === 0 &&
+    effectiveAmount >= 1000 &&
+    effectiveAmount % 100 === 0 &&
     effectiveAmount <= availableBalance;
 
   return (

@@ -23,14 +23,11 @@ export type WithdrawState = {
   message: string;
 };
 
-const MIN_WITHDRAWAL = 2000;
+const MIN_WITHDRAWAL = 1000;
 const MAX_WITHDRAWAL = 500_000;
 // ⚠️ RÈGLE MÉTIER VOLONTAIRE — ne pas « corriger » :
-// retraits par paliers de 500 FCFA. Les gains (900, 1800, 2700…)
-// ne sont jamais des multiples de 500 : chaque joueur conserve un
-// reliquat (100 à 400 F) non retirable qui reste à la plateforme
-// (la « casse ») et compense les frais Mobile Money.
-const STEP = 500;
+// retraits par paliers de 100 FCFA. Décision du porteur du projet.
+const STEP = 100;
 
 function normalizePhone(raw: string): string {
   const trimmed = raw.replace(/[\s.-]/g, "");
@@ -52,7 +49,7 @@ function getErrorMessage(errorMessage: string): string {
     return "Ta session a expiré. Reconnecte-toi.";
   }
   if (m.includes("INVALID_WITHDRAWAL_AMOUNT")) {
-    return "Le montant du retrait doit être au moins 2 000 FCFA, par palier de 500.";
+    return "Le montant du retrait doit être au moins 1 000 FCFA, par palier de 100.";
   }
   if (m.includes("INVALID_PHONE")) {
     return "Vérifie ton numéro Mobile Money.";
@@ -99,7 +96,7 @@ export async function requestWithdrawalAction(
     return {
       success: false,
       message:
-        "Montant invalide : entre 2 000 et 500 000 FCFA, par palier de 500."
+        "Montant invalide : entre 1 000 et 500 000 FCFA, par palier de 100."
     };
   }
 

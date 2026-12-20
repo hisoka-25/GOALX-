@@ -1,0 +1,82 @@
+-- =========================================================
+-- GOALX — RETRAITS MINIMUM 1000 FCFA, PALIER DE 100
+-- Remplace le précédent script (min 2000, palier 500).
+-- Décision du porteur du projet.
+-- Ré-exécutable sans risque.
+-- =========================================================
+
+create or replace function public.request_withdrawal(
+  requested_amount bigint,
+  requested_phone text,
+  requested_provider text default 'wave'
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  current_user_id uuid;
+  current_wallet public.wallets%rowtype;
+  new_withdrawal_id uuid;
+  new_balance bigint;
+begin
+  current_user_id := auth.uid();
+  if current_user_id is null then
+    raise exception 'AUTHENTICATION_REQUIRED';
+  end if;
+
+  -- ⚠️ RÈGLE MÉTIER — minimum 1000, palier de 100, max 500 000
+  if requested_amount is null
+     or requested_amount < 1000
+     or requested_amount > 500000
+     or requested_amount % 100 <> 0 then
+    raise exception 'INVALID_WITHDRAWAL_AMOUNT';
+  end if;
+
+  if requested_phone is null or length(trim(requested_phone)) < 8 then
+    raise exception 'INVALID_PHONE';
+  end if;
+
+  select * into current_wallet
+  from public.wallets
+  where user_id = current_user_id
+  for update;
+
+  if current_wallet.id is null then
+    raise exception 'WALLET_NOT_FOUND';
+  end if;
+
+  if current_wallet.available_balance < requested_amount then
+    raise exception 'INSUFFICIENT_BALANCE';
+  end if;
+
+  insert into public.withdrawals
+    (user_id, amount, phone_number, provider)
+  values
+    (current_user_id,
+     requested_amount,
+     trim(requested_phone),
+     coalesce(nullif(trim(requested_provider), ''), 'wave'))
+  returning id into new_withdrawal_id;
+
+  update public.wallets
+  set available_balance = available_balance - requested_amount
+  where id = current_wallet.id
+  returning available_balance into new_balance;
+
+  insert into public.wallet_transactions
+    (wallet_id, transaction_type, amount, balance_after, description)
+  values
+    (current_wallet.id,
+     'WITHDRAWAL',
+     -requested_amount,
+     new_balance,
+     'Demande de retrait Mobile Money');
+
+  return new_withdrawal_id;
+end;
+$$;
+
+revoke all on function public.request_withdrawal(bigint, text, text) from public;
+grant execute on function public.request_withdrawal(bigint, text, text) to authenticated;
