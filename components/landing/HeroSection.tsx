@@ -13,8 +13,13 @@ export function HeroSection({ onStartDuel }: HeroSectionProps) {
       className="relative z-10 min-h-[480px] overflow-hidden pt-7 pb-9 sm:min-h-[520px] sm:pt-11 sm:pb-12 md:min-h-[545px] lg:flex lg:min-h-[570px] lg:items-center lg:py-14"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 bg-[#06134D]">
+        <img
+          src="/players-duel.webp"
+          alt=""
+          className="h-full w-full object-cover object-[62%_16%] sm:object-[56%_18%] md:object-[center_20%]"
+        />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_40%,rgba(41,232,121,0.12),transparent_60%),radial-gradient(ellipse_at_70%_60%,rgba(34,211,238,0.10),transparent_55%)]" />
-        <div className="absolute inset-y-0 left-0 w-[90%] bg-gradient-to-r from-[#06134D] via-[#06134D]/72 via-[55%] to-transparent sm:w-[74%] md:w-[64%] lg:w-[54%]" />
+        <div className="absolute inset-y-0 left-0 w-[90%] bg-gradient-to-r from-[#06134D]/90 via-[#06134D]/65 via-[55%] to-transparent sm:w-[74%] md:w-[64%] lg:w-[54%]" />
         <div className="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#06134D]/65 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#06134D] via-[#06134D]/55 to-transparent" />
       </div>
