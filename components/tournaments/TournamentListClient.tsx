@@ -369,9 +369,11 @@ export default function TournamentListClient({
                    t.status === "IN_PROGRESS" ? "EN COURS" :
                    t.status === "COMPLETED" ? "TERMINÉ" : "ANNULÉ"}
                 </span>
-                <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--primary)" }}>
-                  Gagnant : {new Intl.NumberFormat("fr-FR").format(Math.round(t.pot * 0.8))} F
-                </span>
+                {t.status !== "CANCELLED" && (
+                  <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--primary)" }}>
+                    Gagnant : {new Intl.NumberFormat("fr-FR").format(Math.round(t.pot * 0.8))} F
+                  </span>
+                )}
               </div>
 
               <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "1.2rem", fontWeight: 800, textTransform: "uppercase" }}>

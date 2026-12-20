@@ -139,11 +139,31 @@ export default function TournamentDetailClient({
           <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "0.82rem", color: "var(--text-soft)" }}>
             <Swords /> Entrée : {new Intl.NumberFormat("fr-FR").format(tournament.entry_fee)} F
           </span>
-          <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--primary)" }}>
-            Cagnotte : {new Intl.NumberFormat("fr-FR").format(pot)} F
-          </span>
+          {tournament.status !== "CANCELLED" && (
+            <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--primary)" }}>
+              Cagnotte : {new Intl.NumberFormat("fr-FR").format(pot)} F
+            </span>
+          )}
         </div>
       </header>
+
+      {/* Bannière annulé */}
+      {tournament.status === "CANCELLED" && (
+        <div style={{
+          padding: "16px 20px",
+          border: "1px solid rgba(255,82,82,0.3)",
+          borderRadius: "12px",
+          background: "rgba(255,82,82,0.08)",
+          marginBottom: "20px",
+          textAlign: "center",
+          color: "#FF5252",
+          fontSize: "0.9rem",
+          fontWeight: 800,
+          textTransform: "uppercase"
+        }}>
+          ❌ Ce tournoi a été annulé. Les mises ont été remboursées.
+        </div>
+      )}
 
       {/* Code à partager */}
       {tournament.code && tournament.status === "REGISTRATION" && (
