@@ -1,0 +1,246 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Crown, Swords, Trophy, Users } from "lucide-react";
+
+interface TournamentDetailClientProps {
+  tournament: {
+    id: string;
+    name: string;
+    status: string;
+    max_players: number;
+    entry_fee: number;
+    current_round: number;
+  };
+  playerCount: number;
+  registered: boolean;
+  availableBalance: number;
+  participants: { user_id: string; username: string; seed: number | null; eliminated: boolean }[];
+  rounds: {
+    id: string;
+    round_number: number;
+    match_number: number;
+    player1_id: string | null;
+    player2_id: string | null;
+    winner_id: string | null;
+    status: string;
+    player1_name: string | null;
+    player2_name: string | null;
+    winner_name: string | null;
+  }[];
+}
+
+export default function TournamentDetailClient({
+  tournament,
+  playerCount,
+  registered: initialRegistered,
+  availableBalance,
+  participants,
+  rounds
+}: TournamentDetailClientProps) {
+  const router = useRouter();
+  const [registered, setRegistered] = useState(initialRegistered);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const totalRounds = tournament.max_players === 4 ? 2 : tournament.max_players === 8 ? 3 : 4;
+  const roundLabels = tournament.max_players === 16
+    ? ["8èmes", "Quarts", "Demi-finales", "Finale"]
+    : tournament.max_players === 8
+    ? ["Quarts", "Demi-finales", "Finale"]
+    : ["Demi-finales", "Finale"];
+
+  const pot = playerCount * tournament.entry_fee;
+  const canRegister = tournament.status === "REGISTRATION" && !registered && availableBalance >= tournament.entry_fee;
+
+  async function handleRegister() {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/tournaments/${tournament.id}/register`, { method: "POST" });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.message || "Erreur lors de l'inscription");
+      } else {
+        setRegistered(true);
+        router.refresh();
+      }
+    } catch {
+      setError("Erreur de connexion");
+    }
+    setLoading(false);
+  }
+
+  return (
+    <div>
+      <header className="mb-6">
+        <span className="eyebrow">
+          <Trophy /> Tournoi
+        </span>
+        <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2rem, 5vw, 3rem)", fontWeight: 800, fontStyle: "italic", textTransform: "uppercase", margin: "12px 0" }}>
+          {tournament.name}
+        </h1>
+        <div style={{ display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "center" }}>
+          <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "0.82rem", color: "var(--text-soft)" }}>
+            <Users /> {playerCount} / {tournament.max_players}
+          </span>
+          <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "0.82rem", color: "var(--text-soft)" }}>
+            <Swords /> Entrée : {new Intl.NumberFormat("fr-FR").format(tournament.entry_fee)} F
+          </span>
+          <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--primary)" }}>
+            Cagnotte : {new Intl.NumberFormat("fr-FR").format(pot)} F
+          </span>
+        </div>
+      </header>
+
+      {error && (
+        <div className="form-message form-message--error" style={{ marginBottom: "16px" }}>
+          {error}
+        </div>
+      )}
+
+      {tournament.status === "REGISTRATION" && (
+        <div style={{
+          padding: "20px",
+          border: "1px solid var(--border)",
+          borderRadius: "12px",
+          background: "rgba(14, 21, 48, 0.72)",
+          marginBottom: "24px"
+        }}>
+          {registered ? (
+            <p style={{ margin: 0, color: "var(--primary)", fontSize: "0.85rem", fontWeight: 600 }}>
+              ✓ Tu es inscrit ! En attente des autres joueurs ({playerCount}/{tournament.max_players})
+            </p>
+          ) : availableBalance < tournament.entry_fee ? (
+            <p style={{ margin: 0, color: "var(--warning)", fontSize: "0.85rem" }}>
+              Solde insuffisant. Il te faut {new Intl.NumberFormat("fr-FR").format(tournament.entry_fee)} F pour participer.
+            </p>
+          ) : (
+            <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--text-soft)" }}>
+                Paie {new Intl.NumberFormat("fr-FR").format(tournament.entry_fee)} F pour entrer.
+                Le gagnant de la finale remporte toute la cagnotte ({new Intl.NumberFormat("fr-FR").format(pot)} F).
+              </p>
+              <button onClick={handleRegister} disabled={loading} className="button" style={{ alignSelf: "flex-start" }}>
+                {loading ? "Inscription…" : "S'inscrire au tournoi"}
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Bracket */}
+      {tournament.status !== "REGISTRATION" && rounds.length > 0 && (
+        <div style={{ overflowX: "auto", paddingBottom: "16px" }}>
+          <div style={{ display: "flex", gap: "40px", minWidth: "fit-content" }}>
+            {Array.from({ length: totalRounds }, (_, roundIdx) => {
+              const roundMatches = rounds.filter(r => r.round_number === roundIdx).sort((a, b) => a.match_number - b.match_number);
+              if (roundMatches.length === 0) return null;
+              return (
+                <div key={roundIdx} style={{ display: "flex", flexDirection: "column", gap: "16px", minWidth: "220px" }}>
+                  <h3 style={{
+                    fontFamily: "var(--font-display)",
+                    fontSize: "0.8rem",
+                    fontWeight: 800,
+                    textTransform: "uppercase",
+                    color: "var(--primary)",
+                    margin: "0 0 4px",
+                    letterSpacing: "0.06em"
+                  }}>
+                    {roundLabels[roundIdx]}
+                  </h3>
+                  {roundMatches.map((m) => (
+                    <div key={m.id} style={{
+                      border: `1px solid ${m.status === "COMPLETED" ? "rgba(41,232,121,0.3)" : "var(--border)"}`,
+                      borderRadius: "10px",
+                      padding: "12px 14px",
+                      background: m.status === "COMPLETED" ? "rgba(41,232,121,0.06)" : "rgba(14,21,48,0.6)",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "6px"
+                    }}>
+                      <div style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: "8px",
+                        fontSize: "0.78rem",
+                        fontWeight: m.winner_id === m.player1_id ? 800 : 400,
+                        color: m.winner_id === m.player1_id ? "var(--primary)" : "var(--text-soft)"
+                      }}>
+                        <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                          {m.player1_name || "—"}
+                        </span>
+                        {m.winner_id === m.player1_id && <Crown style={{ width: 14, height: 14, color: "#F5C418" }} />}
+                      </div>
+                      <div style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: "8px",
+                        fontSize: "0.78rem",
+                        fontWeight: m.winner_id === m.player2_id ? 800 : 400,
+                        color: m.winner_id === m.player2_id ? "var(--primary)" : "var(--text-soft)"
+                      }}>
+                        <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                          {m.player2_name || "—"}
+                        </span>
+                        {m.winner_id === m.player2_id && <Crown style={{ width: 14, height: 14, color: "#F5C418" }} />}
+                      </div>
+                      {m.status === "READY" && (
+                        <span style={{ fontSize: "0.6rem", color: "var(--primary)", fontWeight: 700, textTransform: "uppercase" }}>
+                          Match prêt
+                        </span>
+                      )}
+                      {m.status === "IN_PROGRESS" && (
+                        <span style={{ fontSize: "0.6rem", color: "#FFCC00", fontWeight: 700, textTransform: "uppercase" }}>
+                          En cours
+                        </span>
+                      )}
+                      {m.status === "PENDING" && (
+                        <span style={{ fontSize: "0.6rem", color: "var(--muted)", fontWeight: 700 }}>
+                          En attente
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Participants */}
+      {tournament.status === "REGISTRATION" && participants.length > 0 && (
+        <div style={{ marginTop: "24px" }}>
+          <h3 style={{
+            fontFamily: "var(--font-display)",
+            fontSize: "0.85rem",
+            fontWeight: 800,
+            textTransform: "uppercase",
+            color: "var(--text)",
+            margin: "0 0 12px"
+          }}>
+            Participants ({participants.length})
+          </h3>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+            {participants.map((p) => (
+              <span key={p.user_id} style={{
+                padding: "5px 12px",
+                border: "1px solid var(--border)",
+                borderRadius: "999px",
+                fontSize: "0.72rem",
+                fontWeight: 600,
+                color: "var(--text-soft)"
+              }}>
+                {p.username}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

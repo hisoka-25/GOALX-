@@ -15,6 +15,7 @@ import {
   Settings,
   ShieldCheck,
   Swords,
+  Trophy,
   UserPlus,
   Users,
   Wallet,
@@ -46,6 +47,11 @@ const navigation = [
     href: "/matchmaking",
     label: "Trouver un match",
     icon: Swords
+  },
+  {
+    href: "/tournaments",
+    label: "Tournois",
+    icon: Trophy
   },
   {
     href: "/challenge",

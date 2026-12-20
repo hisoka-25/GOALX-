@@ -1,0 +1,203 @@
+.page {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: 30px 20px 80px;
+}
+
+.heading {
+  margin-bottom: 30px;
+}
+
+.heading h1 {
+  margin: 18px 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.065em;
+  text-transform: uppercase;
+}
+
+.heading h1 em {
+  color: var(--primary);
+  font-style: inherit;
+}
+
+.heading p {
+  max-width: 580px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.emptyState {
+  border-radius: 12px;
+  min-height: 300px;
+  border: 1px solid var(--border);
+  padding: 40px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 21, 48, 0.72);
+  text-align: center;
+}
+
+.emptyState > svg {
+  width: 44px;
+  height: 44px;
+  color: #3a4d78;
+}
+
+.emptyState h2 {
+  margin: 18px 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.emptyState p {
+  max-width: 400px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  background: rgba(14, 21, 48, 0.72);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.badgeReg,
+.badgeLive,
+.badgeDone,
+.badgeCancel {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badgeReg {
+  background: rgba(41, 232, 121, 0.15);
+  color: var(--primary);
+  border: 1px solid rgba(41, 232, 121, 0.3);
+}
+
+.badgeLive {
+  background: rgba(255, 204, 0, 0.15);
+  color: #FFCC00;
+  border: 1px solid rgba(255, 204, 0, 0.3);
+}
+
+.badgeDone {
+  background: rgba(96, 165, 250, 0.15);
+  color: #60A5FA;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+
+.badgeCancel {
+  background: rgba(255, 82, 82, 0.15);
+  color: #FF5252;
+  border: 1px solid rgba(255, 82, 82, 0.3);
+}
+
+.pot {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.cardInfo {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cardInfo > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-soft);
+}
+
+.cardInfo svg {
+  width: 16px;
+  height: 16px;
+  color: var(--primary);
+}
+
+.winnerBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(245, 196, 24, 0.3);
+  border-radius: 8px;
+  background: rgba(245, 196, 24, 0.08);
+  font-size: 0.78rem;
+  color: #F5C418;
+}
+
+.winnerBar svg {
+  width: 18px;
+  height: 18px;
+}
+
+.winnerBar strong {
+  color: #F5C418;
+}
+
+.registeredBtn {
+  opacity: 0.6;
+  cursor: default;
+  pointer-events: none;
+}
+
+@media (max-width: 550px) {
+  .heading h1 {
+    font-size: 2.8rem;
+  }
+
+  .card {
+    padding: 14px;
+  }
+}
