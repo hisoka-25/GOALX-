@@ -23,9 +23,19 @@ export default async function TournamentsPage() {
     redirect("/login");
   }
 
-  const { data: tournaments } = await supabase
+  // Tournois classiques (non-événementiels)
+  const { data: classicTournaments } = await supabase
     .from("tournaments")
     .select("*")
+    .eq("is_event", false)
+    .in("status", ["REGISTRATION", "IN_PROGRESS"])
+    .order("created_at", { ascending: false });
+
+  // Tournois événementiels
+  const { data: eventTournaments } = await supabase
+    .from("tournaments")
+    .select("*")
+    .eq("is_event", true)
     .in("status", ["REGISTRATION", "IN_PROGRESS"])
     .order("created_at", { ascending: false });
 
@@ -35,44 +45,53 @@ export default async function TournamentsPage() {
     .eq("user_id", user.id)
     .maybeSingle();
 
-  const tournamentsWithCount = await Promise.all(
-    (tournaments ?? []).map(async (t) => {
-      const { count } = await supabase
-        .from("tournament_players")
-        .select("*", { count: "exact", head: true })
-        .eq("tournament_id", t.id);
+  async function enrichTournaments(tournaments: any[]) {
+    const list = tournaments ?? [];
+    return Promise.all(
+      list.map(async (t) => {
+        const { count } = await supabase
+          .from("tournament_players")
+          .select("*", { count: "exact", head: true })
+          .eq("tournament_id", t.id);
 
-      const { data: myEntry } = await supabase
-        .from("tournament_players")
-        .select("id")
-        .eq("tournament_id", t.id)
-        .eq("user_id", user.id)
-        .maybeSingle();
-
-      let winnerName: string | null = null;
-      if (t.status === "COMPLETED" && t.winner_id) {
-        const { data: winnerProfile } = await supabase
-          .from("profiles")
-          .select("username")
-          .eq("id", t.winner_id)
+        const { data: myEntry } = await supabase
+          .from("tournament_players")
+          .select("id")
+          .eq("tournament_id", t.id)
+          .eq("user_id", user!.id)
           .maybeSingle();
-        winnerName = winnerProfile?.username ?? null;
-      }
 
-      return {
-        id: t.id,
-        name: t.name,
-        status: t.status,
-        max_players: t.max_players,
-        entry_fee: t.entry_fee,
-        player_count: count ?? 0,
-        registered: !!myEntry,
-        winner_name: winnerName,
-        pot: (count ?? 0) * t.entry_fee,
-        code: t.code
-      };
-    })
-  );
+        let winnerName: string | null = null;
+        if (t.status === "COMPLETED" && t.winner_id) {
+          const { data: winnerProfile } = await supabase
+            .from("profiles")
+            .select("username")
+            .eq("id", t.winner_id)
+            .maybeSingle();
+          winnerName = winnerProfile?.username ?? null;
+        }
+
+        return {
+          id: t.id,
+          name: t.name,
+          status: t.status,
+          max_players: t.max_players,
+          entry_fee: t.entry_fee,
+          player_count: count ?? 0,
+          registered: !!myEntry,
+          winner_name: winnerName,
+          pot: (count ?? 0) * t.entry_fee,
+          code: t.code,
+          is_event: t.is_event ?? false,
+          event_theme: t.event_theme ?? null,
+          event_label: t.event_label ?? null,
+        };
+      })
+    );
+  }
+
+  const classicData = await enrichTournaments(classicTournaments ?? []);
+  const eventData = await enrichTournaments(eventTournaments ?? []);
 
   return (
     <div className={styles.page}>
@@ -92,7 +111,8 @@ export default async function TournamentsPage() {
       </header>
 
       <TournamentListClient
-        tournaments={tournamentsWithCount}
+        tournaments={classicData}
+        eventTournaments={eventData}
         availableBalance={wallet ? Number(wallet.available_balance) : 0}
       />
     </div>

@@ -127,7 +127,11 @@ export default async function TournamentDetailPage({
           entry_fee: tournament.entry_fee,
           current_round: tournament.current_round,
           code: tournament.code,
-          created_by: tournament.created_by
+          created_by: tournament.created_by,
+          is_event: tournament.is_event ?? false,
+          event_theme: tournament.event_theme ?? null,
+          event_label: tournament.event_label ?? null,
+          winner_id: tournament.winner_id ?? null,
         }}
         playerCount={playerCount}
         currentUserId={user.id}

@@ -15,6 +15,10 @@ interface TournamentDetailClientProps {
     current_round: number;
     code?: string | null;
     created_by?: string | null;
+    is_event?: boolean;
+    event_theme?: string | null;
+    event_label?: string | null;
+    winner_id?: string | null;
   };
   playerCount: number;
   registered: boolean;
@@ -51,10 +55,13 @@ export default function TournamentDetailClient({
   const [error, setError] = useState<string | null>(null);
   const [startingMatch, setStartingMatch] = useState<string | null>(null);
   const [cancelling, setCancelling] = useState(false);
+  const [showWinnerAnim, setShowWinnerAnim] = useState(false);
 
   const isCreator = tournament.created_by === currentUserId;
   const hasPlayedMatches = rounds.some(r => r.status === "COMPLETED");
   const canCancel = isCreator && !hasPlayedMatches && tournament.status !== "CANCELLED" && tournament.status !== "COMPLETED";
+  const isEvent = tournament.is_event;
+  const isWinner = tournament.winner_id === currentUserId;
 
   async function handleCancel() {
     if (!confirm("Annuler ce tournoi ? Tous les joueurs seront remboursés.")) return;
@@ -125,9 +132,148 @@ export default function TournamentDetailClient({
 
   return (
     <div>
+      {/* ─── Bannière événementielle ─── */}
+      {isEvent && tournament.event_theme === "noel" && (
+        <div style={{
+          position: "relative",
+          overflow: "hidden",
+          borderRadius: "14px",
+          padding: "24px",
+          marginBottom: "20px",
+          background: "linear-gradient(135deg, #1a0a0a 0%, #2d0a0a 40%, #0a1a0a 100%)",
+          border: "1px solid rgba(255,215,0,0.25)",
+          textAlign: "center"
+        }}>
+          <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, pointerEvents: "none", overflow: "hidden" }}>
+            {Array.from({ length: 15 }).map((_, i) => (
+              <span key={i} style={{
+                position: "absolute",
+                top: "-20px",
+                left: `${(i * 7) % 100}%`,
+                fontSize: `${8 + (i % 3) * 4}px`,
+                opacity: 0.5,
+                color: "#fff",
+                animation: `snowfall ${3 + (i % 4)}s linear infinite`,
+                animationDelay: `${(i % 5) * 0.8}s`
+              }}>❄</span>
+            ))}
+          </div>
+          <div style={{ position: "relative", zIndex: 1 }}>
+            <span style={{ fontSize: "2.5rem", display: "block" }}>🎄</span>
+            <span style={{
+              fontFamily: "var(--font-display)",
+              fontSize: "1.5rem",
+              fontWeight: 800,
+              textTransform: "uppercase",
+              background: "linear-gradient(90deg, #FFD700, #FF4444, #2ECC71, #FFD700)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundSize: "200% auto",
+              animation: "shimmer 3s linear infinite"
+            }}>
+              {tournament.event_label || "Événement Noël"}
+            </span>
+          </div>
+          <style>{`
+            @keyframes snowfall {
+              0% { transform: translateY(-20px) rotate(0deg); }
+              100% { transform: translateY(200px) rotate(360deg); }
+            }
+            @keyframes shimmer {
+              0% { background-position: 0% center; }
+              100% { background-position: 200% center; }
+            }
+          `}</style>
+        </div>
+      )}
+
+      {/* ─── Animation gagnant ─── */}
+      {tournament.status === "COMPLETED" && isWinner && !showWinnerAnim && (
+        <div
+          style={{
+            position: "fixed",
+            top: 0, left: 0, right: 0, bottom: 0,
+            zIndex: 9999,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "rgba(0,0,0,0.85)",
+            animation: "fadeIn 0.5s ease"
+          }}
+          onClick={() => setShowWinnerAnim(true)}
+        >
+          <div style={{
+            textAlign: "center",
+            animation: "bounceIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1)",
+            padding: "40px"
+          }}>
+            <div style={{ fontSize: "4rem", marginBottom: "16px" }}>
+              {isEvent && tournament.event_theme === "noel" ? "🏆🎄" : "🏆"}
+            </div>
+            <h1 style={{
+              fontFamily: "var(--font-display)",
+              fontSize: "2.5rem",
+              fontWeight: 800,
+              textTransform: "uppercase",
+              color: "#FFD700",
+              margin: "0 0 8px",
+              textShadow: "0 0 30px rgba(255,215,0,0.6)"
+            }}>
+              {isEvent && tournament.event_theme === "noel" ? "Champion de Noël !" : "Champion !"}
+            </h1>
+            <p style={{
+              fontSize: "1.3rem",
+              color: "#fff",
+              margin: "8px 0 20px",
+              fontWeight: 700
+            }}>
+              Tu remportes <span style={{ color: "#FFD700", fontSize: "1.8rem" }}>{new Intl.NumberFormat("fr-FR").format(Math.round(pot * 0.8))} F</span>
+            </p>
+            <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, pointerEvents: "none", overflow: "hidden" }}>
+              {Array.from({ length: 40 }).map((_, i) => (
+                <span key={i} style={{
+                  position: "absolute",
+                  top: "-20px",
+                  left: `${(i * 2.5) % 100}%`,
+                  width: "8px",
+                  height: "8px",
+                  borderRadius: "2px",
+                  background: ["#FFD700", "#FF4444", "#2ECC71", "#1DC3FF", "#FF6600"][i % 5],
+                  animation: `confetti ${2 + (i % 3)}s linear infinite`,
+                  animationDelay: `${(i % 7) * 0.4}s`
+                }}/>
+              ))}
+            </div>
+            <button
+              onClick={(e) => { e.stopPropagation(); setShowWinnerAnim(true); }}
+              className="button"
+              style={{ marginTop: "20px" }}
+            >
+              Fermer
+            </button>
+          </div>
+          <style>{`
+            @keyframes fadeIn {
+              from { opacity: 0; }
+              to { opacity: 1; }
+            }
+            @keyframes bounceIn {
+              0% { transform: scale(0.3); opacity: 0; }
+              50% { transform: scale(1.05); }
+              70% { transform: scale(0.9); }
+              100% { transform: scale(1); opacity: 1; }
+            }
+            @keyframes confetti {
+              0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+              100% { transform: translateY(100vh) rotate(720deg); opacity: 0.5; }
+            }
+          `}</style>
+        </div>
+      )}
+
       <header className="mb-6">
         <span className="eyebrow">
-          <Trophy /> Tournoi
+          <Trophy /> {isEvent ? "Événement" : "Tournoi"}
         </span>
         <h1 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2rem, 5vw, 3rem)", fontWeight: 800, fontStyle: "italic", textTransform: "uppercase", margin: "12px 0" }}>
           {tournament.name}

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Crown, Plus, Ticket, Trophy, Users } from "lucide-react";
+import { Crown, Gift, Plus, Ticket, Trophy, Users } from "lucide-react";
 
 interface TournamentListItem {
   id: string;
@@ -15,18 +15,204 @@ interface TournamentListItem {
   winner_name: string | null;
   pot: number;
   code: string | null;
+  is_event?: boolean;
+  event_theme?: string | null;
+  event_label?: string | null;
 }
 
 interface TournamentListClientProps {
   tournaments: TournamentListItem[];
+  eventTournaments?: TournamentListItem[];
   availableBalance: number;
 }
 
 const PLAYER_OPTIONS = [4, 8, 16];
 const FEE_OPTIONS = [500, 1000, 2000, 5000];
 
+// ─── Bannière événementielle (thème Noël) ───
+function EventBanner({ label, theme }: { label: string; theme: string }) {
+  if (theme === "noel") {
+    return (
+      <div style={{
+        position: "relative",
+        overflow: "hidden",
+        borderRadius: "14px",
+        padding: "20px 24px",
+        marginBottom: "20px",
+        background: "linear-gradient(135deg, #1a0a0a 0%, #2d0a0a 40%, #0a1a0a 100%)",
+        border: "1px solid rgba(255,215,0,0.25)",
+        textAlign: "center"
+      }}>
+        {/* Flocons de neige */}
+        <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, pointerEvents: "none", overflow: "hidden" }}>
+          {Array.from({ length: 12 }).map((_, i) => (
+            <span key={i} style={{
+              position: "absolute",
+              top: `${Math.random() * 100}%`,
+              left: `${(i * 8.5) % 100}%`,
+              fontSize: `${10 + Math.random() * 8}px`,
+              opacity: 0.4 + Math.random() * 0.4,
+              color: "#fff",
+              animation: `snowfall ${4 + Math.random() * 4}s linear infinite`,
+              animationDelay: `${Math.random() * 4}s`
+            }}>❄</span>
+          ))}
+        </div>
+        <div style={{ position: "relative", zIndex: 1 }}>
+          <span style={{ fontSize: "2rem", display: "block", marginBottom: "4px" }}>🎄</span>
+          <span style={{
+            fontFamily: "var(--font-display)",
+            fontSize: "1.4rem",
+            fontWeight: 800,
+            textTransform: "uppercase",
+            background: "linear-gradient(90deg, #FFD700, #FF4444, #2ECC71, #FFD700)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            backgroundSize: "200% auto",
+            animation: "shimmer 3s linear infinite"
+          }}>
+            {label}
+          </span>
+        </div>
+        <style>{`
+          @keyframes snowfall {
+            0% { transform: translateY(-20px) rotate(0deg); }
+            100% { transform: translateY(120px) rotate(360deg); }
+          }
+          @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+          }
+        `}</style>
+      </div>
+    );
+  }
+  // Thème par défaut
+  return (
+    <div style={{
+      borderRadius: "14px",
+      padding: "20px 24px",
+      marginBottom: "20px",
+      background: "linear-gradient(135deg, rgba(41,232,121,0.08), rgba(14,21,48,0.8))",
+      border: "1px solid rgba(41,232,121,0.2)",
+      textAlign: "center"
+    }}>
+      <Gift style={{ width: 28, height: 28, color: "var(--primary)", marginBottom: "6px" }} />
+      <span style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", fontWeight: 800, textTransform: "uppercase", color: "var(--primary)" }}>
+        {label}
+      </span>
+    </div>
+  );
+}
+
+// ─── Carte tournoi ───
+function TournamentCard({ t }: { t: TournamentListItem }) {
+  const isEvent = t.is_event;
+
+  return (
+    <div style={{
+      border: isEvent
+        ? "1px solid rgba(255,215,0,0.3)"
+        : "1px solid var(--border)",
+      borderRadius: "12px",
+      padding: "16px",
+      background: isEvent
+        ? "linear-gradient(160deg, rgba(45,10,10,0.6), rgba(14,21,48,0.72))"
+        : "rgba(14,21,48,0.72)",
+      display: "flex",
+      flexDirection: "column",
+      gap: "12px"
+    }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <span style={{
+          padding: "3px 10px",
+          borderRadius: "999px",
+          fontSize: "0.6rem",
+          fontWeight: 800,
+          textTransform: "uppercase",
+          background: t.status === "REGISTRATION" ? "rgba(41,232,121,0.15)" :
+                      t.status === "IN_PROGRESS" ? "rgba(255,204,0,0.15)" :
+                      t.status === "COMPLETED" ? "rgba(96,165,250,0.15)" : "rgba(255,82,82,0.15)",
+          color: t.status === "REGISTRATION" ? "var(--primary)" :
+                 t.status === "IN_PROGRESS" ? "#FFCC00" :
+                 t.status === "COMPLETED" ? "#60A5FA" : "#FF5252"
+        }}>
+          {t.status === "REGISTRATION" ? "INSCRIPTIONS" :
+           t.status === "IN_PROGRESS" ? "EN COURS" :
+           t.status === "COMPLETED" ? "TERMINÉ" : "ANNULÉ"}
+        </span>
+        {t.status !== "CANCELLED" && (
+          <span style={{
+            fontSize: "0.72rem",
+            fontWeight: 700,
+            color: isEvent ? "#FFD700" : "var(--primary)"
+          }}>
+            Gagnant : {new Intl.NumberFormat("fr-FR").format(Math.round(t.pot * 0.8))} F
+          </span>
+        )}
+      </div>
+
+      <h3 style={{
+        margin: 0,
+        fontFamily: "var(--font-display)",
+        fontSize: "1.2rem",
+        fontWeight: 800,
+        textTransform: "uppercase",
+        color: isEvent ? "#FFD700" : "var(--text)"
+      }}>
+        {t.event_theme === "noel" && "🎄 "}
+        {t.name}
+      </h3>
+
+      {t.code && t.status === "REGISTRATION" && (
+        <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "0.75rem", color: "var(--muted)" }}>
+          <Ticket style={{ width: 14, height: 14 }} />
+          Code : <strong style={{ fontFamily: "var(--font-display)", letterSpacing: "0.1em", color: "var(--text)" }}>{t.code}</strong>
+        </div>
+      )}
+
+      <div style={{ display: "flex", gap: "14px", fontSize: "0.78rem", color: "var(--text-soft)" }}>
+        <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+          <Users style={{ width: 15, height: 15, color: "var(--primary)" }} />
+          {t.player_count}/{t.max_players}
+        </span>
+        <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+          Mise : {new Intl.NumberFormat("fr-FR").format(t.entry_fee)} F
+        </span>
+      </div>
+
+      {t.status === "COMPLETED" && t.winner_name && (
+        <div style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "8px",
+          padding: "8px 12px",
+          border: "1px solid rgba(245,196,24,0.3)",
+          borderRadius: "8px",
+          background: "rgba(245,196,24,0.08)",
+          fontSize: "0.75rem",
+          color: "#F5C418"
+        }}>
+          <Crown style={{ width: 16, height: 16 }} />
+          <span>Gagnant : <strong>{t.winner_name}</strong></span>
+        </div>
+      )}
+
+      <a
+        href={`/tournaments/${t.id}`}
+        className="button"
+        style={{ textAlign: "center", minHeight: "40px", fontSize: "0.78rem" }}
+      >
+        {t.status === "REGISTRATION" ? (t.registered ? "Inscrit ✓" : "Rejoindre") :
+         t.status === "IN_PROGRESS" ? "Voir le bracket" : "Résultats"}
+      </a>
+    </div>
+  );
+}
+
 export default function TournamentListClient({
   tournaments,
+  eventTournaments = [],
   availableBalance
 }: TournamentListClientProps) {
   const router = useRouter();
@@ -38,6 +224,7 @@ export default function TournamentListClient({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successCode, setSuccessCode] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<"classic" | "event">("event");
 
   async function handleCreate() {
     setLoading(true);
@@ -93,7 +280,6 @@ export default function TournamentListClient({
         gap: "12px",
         marginBottom: "24px"
       }}>
-        {/* Créer */}
         <button
           onClick={() => setShowCreate(!showCreate)}
           style={{
@@ -115,7 +301,6 @@ export default function TournamentListClient({
           </span>
         </button>
 
-        {/* Rejoindre par code */}
         <div style={{
           display: "flex",
           flexDirection: "column",
@@ -134,11 +319,7 @@ export default function TournamentListClient({
       </div>
 
       {/* Zone rejoindre par code */}
-      <div style={{
-        display: "flex",
-        gap: "8px",
-        marginBottom: "20px"
-      }}>
+      <div style={{ display: "flex", gap: "8px", marginBottom: "20px" }}>
         <input
           type="text"
           value={joinCode}
@@ -313,123 +494,163 @@ export default function TournamentListClient({
         </div>
       )}
 
-      {/* Liste des tournois */}
-      {tournaments.length === 0 ? (
-        <div style={{
-          borderRadius: "12px",
-          minHeight: "200px",
-          border: "1px solid var(--border)",
-          padding: "30px",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "rgba(14,21,48,0.72)",
-          textAlign: "center"
-        }}>
-          <Trophy style={{ width: 40, height: 40, color: "#3a4d78" }} />
-          <h2 style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", fontWeight: 800, textTransform: "uppercase", margin: "16px 0 8px" }}>
-            Aucun tournoi
-          </h2>
-          <p style={{ color: "var(--muted)", fontSize: "0.8rem", maxWidth: "350px" }}>
-            Crée un tournoi ou rejoins-en un avec un code !
-          </p>
-        </div>
-      ) : (
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-          gap: "14px"
-        }}>
-          {tournaments.map((t) => (
-            <div key={t.id} style={{
-              border: "1px solid var(--border)",
+      {/* ─── Onglets ─── */}
+      <div style={{
+        display: "flex",
+        gap: "0",
+        marginBottom: "20px",
+        borderBottom: "2px solid var(--border)"
+      }}>
+        <button
+          onClick={() => setActiveTab("event")}
+          style={{
+            padding: "12px 20px",
+            border: "none",
+            borderBottom: activeTab === "event" ? "3px solid #FFD700" : "3px solid transparent",
+            background: "transparent",
+            color: activeTab === "event" ? "#FFD700" : "var(--muted)",
+            fontFamily: "var(--font-display)",
+            fontSize: "0.85rem",
+            fontWeight: 800,
+            textTransform: "uppercase",
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            gap: "6px",
+            transition: "all 160ms ease"
+          }}
+        >
+          <Gift style={{ width: 16, height: 16 }} />
+          Événementiel
+          {eventTournaments.length > 0 && (
+            <span style={{
+              padding: "1px 7px",
+              borderRadius: "999px",
+              background: "rgba(255,215,0,0.2)",
+              fontSize: "0.65rem",
+              color: "#FFD700"
+            }}>
+              {eventTournaments.length}
+            </span>
+          )}
+        </button>
+        <button
+          onClick={() => setActiveTab("classic")}
+          style={{
+            padding: "12px 20px",
+            border: "none",
+            borderBottom: activeTab === "classic" ? "3px solid var(--primary)" : "3px solid transparent",
+            background: "transparent",
+            color: activeTab === "classic" ? "var(--primary)" : "var(--muted)",
+            fontFamily: "var(--font-display)",
+            fontSize: "0.85rem",
+            fontWeight: 800,
+            textTransform: "uppercase",
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            gap: "6px",
+            transition: "all 160ms ease"
+          }}
+        >
+          <Trophy style={{ width: 16, height: 16 }} />
+          Tournois
+          {tournaments.length > 0 && (
+            <span style={{
+              padding: "1px 7px",
+              borderRadius: "999px",
+              background: "rgba(41,232,121,0.2)",
+              fontSize: "0.65rem",
+              color: "var(--primary)"
+            }}>
+              {tournaments.length}
+            </span>
+          )}
+        </button>
+      </div>
+
+      {/* ─── Contenu onglet Événementiel ─── */}
+      {activeTab === "event" && (
+        <div>
+          {eventTournaments.length === 0 ? (
+            <div style={{
               borderRadius: "12px",
-              padding: "16px",
-              background: "rgba(14,21,48,0.72)",
+              minHeight: "200px",
+              border: "1px solid rgba(255,215,0,0.15)",
+              padding: "30px",
               display: "flex",
               flexDirection: "column",
-              gap: "12px"
+              alignItems: "center",
+              justifyContent: "center",
+              background: "rgba(14,21,48,0.72)",
+              textAlign: "center"
             }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{
-                  padding: "3px 10px",
-                  borderRadius: "999px",
-                  fontSize: "0.6rem",
-                  fontWeight: 800,
-                  textTransform: "uppercase",
-                  background: t.status === "REGISTRATION" ? "rgba(41,232,121,0.15)" :
-                              t.status === "IN_PROGRESS" ? "rgba(255,204,0,0.15)" :
-                              t.status === "COMPLETED" ? "rgba(96,165,250,0.15)" : "rgba(255,82,82,0.15)",
-                  color: t.status === "REGISTRATION" ? "var(--primary)" :
-                         t.status === "IN_PROGRESS" ? "#FFCC00" :
-                         t.status === "COMPLETED" ? "#60A5FA" : "#FF5252"
-                }}>
-                  {t.status === "REGISTRATION" ? "INSCRIPTIONS" :
-                   t.status === "IN_PROGRESS" ? "EN COURS" :
-                   t.status === "COMPLETED" ? "TERMINÉ" : "ANNULÉ"}
-                </span>
-                {t.status !== "CANCELLED" && (
-                  <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--primary)" }}>
-                    Gagnant : {new Intl.NumberFormat("fr-FR").format(Math.round(t.pot * 0.8))} F
-                  </span>
-                )}
-              </div>
-
-              <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "1.2rem", fontWeight: 800, textTransform: "uppercase" }}>
-                {t.name}
-              </h3>
-
-              {t.code && t.status === "REGISTRATION" && (
-                <div style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "6px",
-                  fontSize: "0.75rem",
-                  color: "var(--muted)"
-                }}>
-                  <Ticket style={{ width: 14, height: 14 }} />
-                  Code : <strong style={{ fontFamily: "var(--font-display)", letterSpacing: "0.1em", color: "var(--text)" }}>{t.code}</strong>
-                </div>
-              )}
-
-              <div style={{ display: "flex", gap: "14px", fontSize: "0.78rem", color: "var(--text-soft)" }}>
-                <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                  <Users style={{ width: 15, height: 15, color: "var(--primary)" }} />
-                  {t.player_count}/{t.max_players}
-                </span>
-                <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                  Mise : {new Intl.NumberFormat("fr-FR").format(t.entry_fee)} F
-                </span>
-              </div>
-
-              {t.status === "COMPLETED" && t.winner_name && (
-                <div style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  padding: "8px 12px",
-                  border: "1px solid rgba(245,196,24,0.3)",
-                  borderRadius: "8px",
-                  background: "rgba(245,196,24,0.08)",
-                  fontSize: "0.75rem",
-                  color: "#F5C418"
-                }}>
-                  <Crown style={{ width: 16, height: 16 }} />
-                  <span>Gagnant : <strong>{t.winner_name}</strong></span>
-                </div>
-              )}
-
-              <a
-                href={`/tournaments/${t.id}`}
-                className="button"
-                style={{ textAlign: "center", minHeight: "40px", fontSize: "0.78rem" }}
-              >
-                {t.status === "REGISTRATION" ? (t.registered ? "Inscrit ✓" : "Rejoindre") :
-                 t.status === "IN_PROGRESS" ? "Voir le bracket" : "Résultats"}
-              </a>
+              <Gift style={{ width: 40, height: 40, color: "#5a4a1a" }} />
+              <h2 style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", fontWeight: 800, textTransform: "uppercase", margin: "16px 0 8px", color: "#FFD700" }}>
+                Aucun événement
+              </h2>
+              <p style={{ color: "var(--muted)", fontSize: "0.8rem", maxWidth: "350px" }}>
+                Les tournois événementiels apparaissent ici pendant les périodes spéciales (Noël, Ramadan, etc.).
+              </p>
             </div>
-          ))}
+          ) : (
+            <div>
+              {eventTournaments.map((t) => (
+                <div key={t.id}>
+                  {t.event_label && t.event_theme && (
+                    <EventBanner label={t.event_label} theme={t.event_theme} />
+                  )}
+                </div>
+              ))}
+              <div style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+                gap: "14px"
+              }}>
+                {eventTournaments.map((t) => (
+                  <TournamentCard key={t.id} t={t} />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ─── Contenu onglet Classique ─── */}
+      {activeTab === "classic" && (
+        <div>
+          {tournaments.length === 0 ? (
+            <div style={{
+              borderRadius: "12px",
+              minHeight: "200px",
+              border: "1px solid var(--border)",
+              padding: "30px",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              background: "rgba(14,21,48,0.72)",
+              textAlign: "center"
+            }}>
+              <Trophy style={{ width: 40, height: 40, color: "#3a4d78" }} />
+              <h2 style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", fontWeight: 800, textTransform: "uppercase", margin: "16px 0 8px" }}>
+                Aucun tournoi
+              </h2>
+              <p style={{ color: "var(--muted)", fontSize: "0.8rem", maxWidth: "350px" }}>
+                Crée un tournoi ou rejoins-en un avec un code !
+              </p>
+            </div>
+          ) : (
+            <div style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+              gap: "14px"
+            }}>
+              {tournaments.map((t) => (
+                <TournamentCard key={t.id} t={t} />
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>
