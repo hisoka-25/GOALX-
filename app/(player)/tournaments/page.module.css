@@ -17,7 +17,7 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.12;
+  opacity: 0.25;
 }
 
 .pageOverlay {
@@ -27,7 +27,7 @@
   right: 0;
   bottom: 0;
   z-index: 0;
-  background: linear-gradient(180deg, rgba(5,8,16,0.88) 0%, rgba(8,12,24,0.82) 100%);
+  background: linear-gradient(180deg, rgba(5,8,16,0.55) 0%, rgba(8,12,24,0.45) 100%);
 }
 
 .heading {
