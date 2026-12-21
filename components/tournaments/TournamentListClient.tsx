@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Crown, Gift, Plus, Ticket, Trophy, Users } from "lucide-react";
+import { Crown, Gift, Plus, Ticket, Trophy, Users, Swords } from "lucide-react";
 
 interface TournamentListItem {
   id: string;
@@ -312,6 +312,220 @@ function TournamentCard({ t }: { t: TournamentListItem }) {
         {t.status === "REGISTRATION" ? (t.registered ? "Inscrit ✓" : "Rejoindre") :
          t.status === "IN_PROGRESS" ? "Voir le bracket" : "Résultats"}
       </a>
+    </div>
+  );
+}
+
+// ─── Carte tournoi événementiel (long rectangle, bannière + infos fusionnées) ───
+function EventTournamentCard({ t }: { t: TournamentListItem }) {
+  return (
+    <div style={{
+      position: "relative",
+      overflow: "hidden",
+      borderRadius: "16px",
+      marginBottom: "20px",
+      background: "radial-gradient(ellipse at 50% 0%, #1a1228 0%, #0d0815 60%, #080510 100%)",
+      border: "1px solid rgba(230,57,70,0.3)",
+      boxShadow: "0 0 40px rgba(230,57,70,0.08), inset 0 1px 0 rgba(255,255,255,0.05)"
+    }}>
+      {/* Guirlande lumineuse en haut */}
+      <div style={{
+        position: "absolute",
+        top: 0, left: 0, right: 0,
+        height: "4px",
+        display: "flex",
+        justifyContent: "space-around",
+        pointerEvents: "none",
+        zIndex: 1
+      }}>
+        {Array.from({ length: 24 }).map((_, i) => (
+          <span key={i} style={{
+            width: "5px",
+            height: "5px",
+            borderRadius: "50%",
+            background: ["#E63946", "#fff", "#E63946", "#fff", "#E63946"][i % 5],
+            boxShadow: `0 0 8px ${["#E63946", "#fff", "#E63946", "#fff", "#E63946"][i % 5]}`,
+            opacity: 0.3,
+            animation: `bulbBlinkE ${2}s ease-in-out infinite`,
+            animationDelay: `${i * 0.13}s`
+          }} />
+        ))}
+      </div>
+
+      {/* Halo rouge pulsant */}
+      <div style={{
+        position: "absolute",
+        top: "-60px",
+        left: "50%",
+        transform: "translateX(-50%)",
+        width: "300px",
+        height: "140px",
+        background: "radial-gradient(ellipse, rgba(230,57,70,0.12) 0%, transparent 70%)",
+        animation: "haloPulseE 4s ease-in-out infinite",
+        pointerEvents: "none"
+      }} />
+
+      {/* Flocons SVG */}
+      <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, pointerEvents: "none", overflow: "hidden" }}>
+        {Array.from({ length: 14 }).map((_, i) => {
+          const sz = 8 + (i % 4) * 3;
+          return (
+            <span key={i} style={{
+              position: "absolute",
+              top: "-30px",
+              left: `${(i * 7.3) % 100}%`,
+              opacity: 0.15 + (i % 3) * 0.15,
+              animation: `snowfallE ${6 + (i % 5)}s linear infinite`,
+              animationDelay: `${(i % 6) * 0.9}s`
+            }}>
+              <Snowflake size={sz} />
+            </span>
+          );
+        })}
+      </div>
+
+      {/* Étoiles scintillantes */}
+      <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, pointerEvents: "none" }}>
+        {Array.from({ length: 8 }).map((_, i) => (
+          <span key={i} style={{
+            position: "absolute",
+            top: `${10 + (i * 11) % 70}%`,
+            left: `${5 + (i * 13) % 90}%`,
+            width: "2px",
+            height: "2px",
+            borderRadius: "50%",
+            background: "#fff",
+            boxShadow: "0 0 4px #fff",
+            animation: `twinkleE 2.5s ease-in-out infinite`,
+            animationDelay: `${i * 0.4}s`
+          }} />
+        ))}
+      </div>
+
+      {/* ─── En-tête événement ─── */}
+      <div style={{ position: "relative", zIndex: 2, padding: "24px 24px 16px", textAlign: "center" }}>
+        <div style={{ marginBottom: "6px", display: "flex", justifyContent: "center" }}>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L13.5 8L20 8.5L15 13L16.5 20L12 16.5L7.5 20L9 13L4 8.5L10.5 8L12 2Z"
+              fill="#E63946" stroke="#fff" strokeWidth="0.5" strokeLinejoin="round" />
+          </svg>
+        </div>
+        <span style={{
+          fontFamily: "var(--font-display)",
+          fontSize: "1.3rem",
+          fontWeight: 800,
+          textTransform: "uppercase",
+          color: "#E63946",
+          letterSpacing: "0.05em",
+          display: "block"
+        }}>
+          {t.event_label || "Événement"}
+        </span>
+        <div style={{
+          marginTop: "8px",
+          height: "1px",
+          width: "140px",
+          margin: "8px auto 0",
+          background: "linear-gradient(90deg, transparent, rgba(230,57,70,0.4), transparent)"
+        }} />
+      </div>
+
+      {/* ─── Infos tournoi dans le même rectangle ─── */}
+      <div style={{
+        position: "relative",
+        zIndex: 2,
+        padding: "0 24px 24px",
+        display: "flex",
+        flexDirection: "column",
+        gap: "14px"
+      }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <span style={{
+            padding: "3px 10px",
+            borderRadius: "999px",
+            fontSize: "0.6rem",
+            fontWeight: 800,
+            textTransform: "uppercase",
+            background: t.status === "REGISTRATION" ? "rgba(41,232,121,0.15)" :
+                        t.status === "IN_PROGRESS" ? "rgba(255,204,0,0.15)" :
+                        t.status === "COMPLETED" ? "rgba(96,165,250,0.15)" : "rgba(255,82,82,0.15)",
+            color: t.status === "REGISTRATION" ? "var(--primary)" :
+                   t.status === "IN_PROGRESS" ? "#FFCC00" :
+                   t.status === "COMPLETED" ? "#60A5FA" : "#FF5252"
+          }}>
+            {t.status === "REGISTRATION" ? "INSCRIPTIONS" :
+             t.status === "IN_PROGRESS" ? "EN COURS" :
+             t.status === "COMPLETED" ? "TERMINÉ" : "ANNULÉ"}
+          </span>
+          {t.status !== "CANCELLED" && (
+            <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "#fff" }}>
+              Gagnant : {new Intl.NumberFormat("fr-FR").format(Math.round(t.pot * 0.8))} F
+            </span>
+          )}
+        </div>
+
+        <h3 style={{
+          margin: 0,
+          fontFamily: "var(--font-display)",
+          fontSize: "1.3rem",
+          fontWeight: 800,
+          textTransform: "uppercase",
+          color: "#fff"
+        }}>
+          {t.name}
+        </h3>
+
+        {t.code && t.status === "REGISTRATION" && (
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "0.85rem" }}>
+            <Ticket style={{ width: 16, height: 16, color: "#E63946" }} />
+            <span style={{ color: "#fff" }}>Code :</span>
+            <strong style={{ fontFamily: "var(--font-display)", letterSpacing: "0.15em", fontSize: "1.1rem", color: "#E63946" }}>{t.code}</strong>
+          </div>
+        )}
+
+        <div style={{ display: "flex", gap: "20px", fontSize: "0.82rem", color: "#fff" }}>
+          <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <Users style={{ width: 16, height: 16, color: "#E63946" }} />
+            {t.player_count}/{t.max_players}
+          </span>
+          <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <Swords style={{ width: 16, height: 16, color: "#E63946" }} />
+            Mise : {new Intl.NumberFormat("fr-FR").format(t.entry_fee)} F
+          </span>
+          <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            <Trophy style={{ width: 16, height: 16, color: "#E63946" }} />
+            Cagnotte : {new Intl.NumberFormat("fr-FR").format(t.pot)} F
+          </span>
+        </div>
+
+        <a
+          href={`/tournaments/${t.id}`}
+          className="button"
+          style={{ textAlign: "center", minHeight: "44px", fontSize: "0.85rem" }}
+        >
+          {t.status === "REGISTRATION" ? (t.registered ? "Inscrit ✓" : "Rejoindre") :
+           t.status === "IN_PROGRESS" ? "Voir le bracket" : "Résultats"}
+        </a>
+      </div>
+
+      <style>{`
+        @keyframes snowfallE {
+          0% { transform: translateY(-30px) rotate(0deg); }
+          100% { transform: translateY(300px) rotate(180deg); }
+        }
+        @keyframes haloPulseE {
+          0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+          50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+        }
+        @keyframes bulbBlinkE {
+          0%, 100% { opacity: 0.2; }
+          50% { opacity: 1; }
+        }
+        @keyframes twinkleE {
+          0%, 100% { opacity: 0.1; transform: scale(0.5); }
+          50% { opacity: 1; transform: scale(1.2); }
+        }
+      `}</style>
     </div>
   );
 }
@@ -752,18 +966,9 @@ export default function TournamentListClient({
               </p>
             </div>
           ) : (
-            <div style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
-              gap: "16px"
-            }}>
+            <div>
               {eventTournaments.map((t) => (
-                <div key={t.id} style={{ display: "flex", flexDirection: "column", gap: "0" }}>
-                  {t.event_label && t.event_theme && (
-                    <EventBanner label={t.event_label} theme={t.event_theme} />
-                  )}
-                  <TournamentCard t={t} />
-                </div>
+                <EventTournamentCard key={t.id} t={t} />
               ))}
             </div>
           )}
