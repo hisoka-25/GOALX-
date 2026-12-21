@@ -561,7 +561,7 @@ export default function TournamentDetailClient({
             <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
               <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--text-soft)" }}>
                 Paie {new Intl.NumberFormat("fr-FR").format(tournament.entry_fee)} F pour entrer.
-                Le gagnant de la finale remporte <strong style={{ color: "var(--primary)" }}>{new Intl.NumberFormat("fr-FR").format(Math.round(pot * 0.8))} F</strong> (80% de la cagnotte, 20% commission GOALX).
+                Le gagnant de la finale remporte <strong style={{ color: "var(--primary)" }}>{new Intl.NumberFormat("fr-FR").format(Math.round(pot * 0.8))} F</strong>.
               </p>
               <button onClick={handleRegister} disabled={loading} className="button" style={{ alignSelf: "flex-start" }}>
                 {loading ? "Inscription…" : "S'inscrire au tournoi"}
