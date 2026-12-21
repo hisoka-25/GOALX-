@@ -428,7 +428,7 @@ export default function TournamentDetailClient({
               fontFamily: "var(--font-display)",
               textShadow: "0 0 25px rgba(255,215,0,0.5)"
             }}>
-              {new Intl.NumberFormat("fr-FR").format(Math.round(pot * 0.8))} F
+              {new Intl.NumberFormat("fr-FR").format(Math.round(pot * (isEvent ? 0.625 : 0.8)))} F
             </p>
 
             {/* Particules dorées */}
@@ -612,7 +612,7 @@ export default function TournamentDetailClient({
             <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
               <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--text-soft)" }}>
                 Paie {new Intl.NumberFormat("fr-FR").format(tournament.entry_fee)} F pour entrer.
-                Le gagnant de la finale remporte <strong style={{ color: "var(--primary)" }}>{new Intl.NumberFormat("fr-FR").format(Math.round(pot * 0.8))} F</strong>.
+                Le gagnant de la finale remporte <strong style={{ color: "var(--primary)" }}>{new Intl.NumberFormat("fr-FR").format(Math.round(pot * (isEvent ? 0.625 : 0.8)))} F</strong>.
               </p>
               <button onClick={handleRegister} disabled={loading} className="button" style={{ alignSelf: "flex-start" }}>
                 {loading ? "Inscription…" : "S'inscrire au tournoi"}

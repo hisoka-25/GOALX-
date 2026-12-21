@@ -132,7 +132,7 @@ export function NoelHeroSection() {
             </span>
             <span className="flex items-center gap-2">
               <Crown className="h-4 w-4 text-[#E63946]" />
-              51 200 F au gagnant
+              40 000 F au gagnant
             </span>
           </div>
 

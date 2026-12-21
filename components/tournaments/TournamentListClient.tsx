@@ -254,7 +254,7 @@ function TournamentCard({ t }: { t: TournamentListItem }) {
             fontWeight: 700,
             color: isEvent ? "#fff" : "var(--primary)"
           }}>
-            Gagnant : {new Intl.NumberFormat("fr-FR").format(Math.round(t.pot * 0.8))} F
+            Gagnant : {new Intl.NumberFormat("fr-FR").format(Math.round(t.pot * (t.is_event ? 0.625 : 0.8)))} F
           </span>
         )}
       </div>
@@ -459,7 +459,7 @@ function EventTournamentCard({ t }: { t: TournamentListItem }) {
           </span>
           {t.status !== "CANCELLED" && (
             <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "#fff" }}>
-              Gagnant : {new Intl.NumberFormat("fr-FR").format(Math.round(t.pot * 0.8))} F
+              Gagnant : {new Intl.NumberFormat("fr-FR").format(Math.round(t.pot * 0.625))} F
             </span>
           )}
         </div>
@@ -817,7 +817,7 @@ export default function TournamentListClient({
 
           <div style={{ fontSize: "0.8rem", color: "var(--text-soft)" }}>
             Cagnotte : <strong style={{ color: "var(--primary)" }}>{new Intl.NumberFormat("fr-FR").format(maxPlayers * entryFee)} F</strong>
-            {" • "}Le gagnant reçoit <strong style={{ color: "var(--primary)" }}>{new Intl.NumberFormat("fr-FR").format(Math.round(maxPlayers * entryFee * 0.8))} F</strong> (80%)
+            {" • "}Le gagnant reçoit <strong style={{ color: "var(--primary)" }}>{new Intl.NumberFormat("fr-FR").format(Math.round(maxPlayers * entryFee * 0.8))} F</strong>
             {" • "}Mise : <strong>{new Intl.NumberFormat("fr-FR").format(entryFee)} F</strong>
             {" • "}Solde : <strong>{new Intl.NumberFormat("fr-FR").format(availableBalance)} F</strong>
           </div>
