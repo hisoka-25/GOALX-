@@ -132,56 +132,155 @@ export default function TournamentDetailClient({
 
   return (
     <div>
-      {/* ─── Bannière événementielle ─── */}
+      {/* ─── Bannière événementielle Noël ─── */}
       {isEvent && tournament.event_theme === "noel" && (
         <div style={{
           position: "relative",
           overflow: "hidden",
-          borderRadius: "14px",
-          padding: "24px",
+          borderRadius: "16px",
+          padding: "28px 24px",
           marginBottom: "20px",
-          background: "linear-gradient(135deg, #1a0a0a 0%, #2d0a0a 40%, #0a1a0a 100%)",
-          border: "1px solid rgba(255,215,0,0.25)",
+          background: "radial-gradient(ellipse at 50% 0%, #1a1228 0%, #0d0815 60%, #080510 100%)",
+          border: "1px solid rgba(255,215,0,0.18)",
+          boxShadow: "0 0 40px rgba(255,215,0,0.08), inset 0 1px 0 rgba(255,255,255,0.05)",
           textAlign: "center"
         }}>
-          <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, pointerEvents: "none", overflow: "hidden" }}>
-            {Array.from({ length: 15 }).map((_, i) => (
+          {/* Halo doré pulsant */}
+          <div style={{
+            position: "absolute",
+            top: "-60px",
+            left: "50%",
+            transform: "translateX(-50%)",
+            width: "220px",
+            height: "130px",
+            background: "radial-gradient(ellipse, rgba(255,215,0,0.15) 0%, transparent 70%)",
+            animation: "haloPulseDetail 4s ease-in-out infinite",
+            pointerEvents: "none"
+          }} />
+
+          {/* Guirlande lumineuse */}
+          <div style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            height: "4px",
+            display: "flex",
+            justifyContent: "space-around",
+            pointerEvents: "none"
+          }}>
+            {Array.from({ length: 20 }).map((_, i) => (
               <span key={i} style={{
-                position: "absolute",
-                top: "-20px",
-                left: `${(i * 7) % 100}%`,
-                fontSize: `${8 + (i % 3) * 4}px`,
-                opacity: 0.5,
-                color: "#fff",
-                animation: `snowfall ${3 + (i % 4)}s linear infinite`,
-                animationDelay: `${(i % 5) * 0.8}s`
-              }}>❄</span>
+                width: "5px",
+                height: "5px",
+                borderRadius: "50%",
+                background: ["#FFD700", "#FF4444", "#2ECC71", "#FFD700", "#1DC3FF"][i % 5],
+                boxShadow: `0 0 8px ${["#FFD700", "#FF4444", "#2ECC71", "#FFD700", "#1DC3FF"][i % 5]}`,
+                opacity: 0.3,
+                animation: `bulbBlinkDetail 2s ease-in-out infinite`,
+                animationDelay: `${i * 0.13}s`
+              }} />
             ))}
           </div>
-          <div style={{ position: "relative", zIndex: 1 }}>
-            <span style={{ fontSize: "2.5rem", display: "block" }}>🎄</span>
+
+          {/* Flocons SVG */}
+          <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, pointerEvents: "none", overflow: "hidden" }}>
+            {Array.from({ length: 16 }).map((_, i) => {
+              const sz = 8 + (i % 4) * 3;
+              return (
+                <span key={i} style={{
+                  position: "absolute",
+                  top: "-30px",
+                  left: `${(i * 6.3) % 100}%`,
+                  opacity: 0.12 + (i % 3) * 0.14,
+                  animation: `snowfallDetail ${6 + (i % 5)}s linear infinite`,
+                  animationDelay: `${(i % 6) * 0.8}s`
+                }}>
+                  <svg width={sz} height={sz} viewBox="0 0 24 24" fill="none">
+                    <g stroke="#fff" strokeWidth="1.2" strokeLinecap="round">
+                      <line x1="12" y1="2" x2="12" y2="22" />
+                      <line x1="2" y1="12" x2="22" y2="12" />
+                      <line x1="5" y1="5" x2="19" y2="19" />
+                      <line x1="19" y1="5" x2="5" y2="19" />
+                      <path d="M12 4l-2 2M12 4l2 2M12 20l-2-2M12 20l2-2M4 12l2-2M4 12l2 2M20 12l-2-2M20 12l-2 2" />
+                      <circle cx="12" cy="12" r="1.2" fill="#fff" stroke="none" />
+                    </g>
+                  </svg>
+                </span>
+              );
+            })}
+          </div>
+
+          {/* Étoiles scintillantes */}
+          <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, pointerEvents: "none" }}>
+            {Array.from({ length: 10 }).map((_, i) => (
+              <span key={i} style={{
+                position: "absolute",
+                top: `${10 + (i * 9) % 70}%`,
+                left: `${5 + (i * 11) % 90}%`,
+                width: "2px",
+                height: "2px",
+                borderRadius: "50%",
+                background: "#fff",
+                boxShadow: "0 0 4px #fff",
+                animation: `twinkleDetail 2.5s ease-in-out infinite`,
+                animationDelay: `${i * 0.35}s`
+              }} />
+            ))}
+          </div>
+
+          {/* Contenu */}
+          <div style={{ position: "relative", zIndex: 2 }}>
+            <div style={{ marginBottom: "8px", display: "flex", justifyContent: "center" }}>
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L13.5 8L20 8.5L15 13L16.5 20L12 16.5L7.5 20L9 13L4 8.5L10.5 8L12 2Z"
+                  fill="#FFD700" stroke="#FFD700" strokeWidth="0.5" strokeLinejoin="round" />
+              </svg>
+            </div>
             <span style={{
               fontFamily: "var(--font-display)",
               fontSize: "1.5rem",
               fontWeight: 800,
               textTransform: "uppercase",
-              background: "linear-gradient(90deg, #FFD700, #FF4444, #2ECC71, #FFD700)",
+              background: "linear-gradient(90deg, #C9A227 0%, #FFD700 30%, #FFF4D0 50%, #FFD700 70%, #C9A227 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               backgroundSize: "200% auto",
-              animation: "shimmer 3s linear infinite"
+              animation: "goldShimmerDetail 4s linear infinite",
+              letterSpacing: "0.05em",
+              display: "block"
             }}>
               {tournament.event_label || "Événement Noël"}
             </span>
+            <div style={{
+              marginTop: "10px",
+              height: "1px",
+              width: "140px",
+              margin: "10px auto 0",
+              background: "linear-gradient(90deg, transparent, rgba(255,215,0,0.4), transparent)"
+            }} />
           </div>
+
           <style>{`
-            @keyframes snowfall {
-              0% { transform: translateY(-20px) rotate(0deg); }
-              100% { transform: translateY(200px) rotate(360deg); }
+            @keyframes snowfallDetail {
+              0% { transform: translateY(-30px) rotate(0deg); }
+              100% { transform: translateY(220px) rotate(180deg); }
             }
-            @keyframes shimmer {
+            @keyframes goldShimmerDetail {
               0% { background-position: 0% center; }
               100% { background-position: 200% center; }
+            }
+            @keyframes haloPulseDetail {
+              0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+              50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+            }
+            @keyframes bulbBlinkDetail {
+              0%, 100% { opacity: 0.2; }
+              50% { opacity: 1; }
+            }
+            @keyframes twinkleDetail {
+              0%, 100% { opacity: 0.1; transform: scale(0.5); }
+              50% { opacity: 1; transform: scale(1.2); }
             }
           `}</style>
         </div>
@@ -197,75 +296,136 @@ export default function TournamentDetailClient({
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            background: "rgba(0,0,0,0.85)",
-            animation: "fadeIn 0.5s ease"
+            background: isEvent && tournament.event_theme === "noel"
+              ? "radial-gradient(ellipse at center, #1a1228 0%, #050308 80%)"
+              : "radial-gradient(ellipse at center, #0a1525 0%, #050810 80%)",
+            animation: "fadeInDetail 0.6s ease"
           }}
           onClick={() => setShowWinnerAnim(true)}
         >
+          {/* Halo doré central */}
+          <div style={{
+            position: "absolute",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            width: "400px",
+            height: "400px",
+            background: "radial-gradient(circle, rgba(255,215,0,0.12) 0%, transparent 60%)",
+            animation: "haloPulseDetail 3s ease-in-out infinite",
+            pointerEvents: "none"
+          }} />
+
           <div style={{
             textAlign: "center",
-            animation: "bounceIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1)",
+            position: "relative",
+            zIndex: 2,
+            animation: "championSlide 0.9s cubic-bezier(0.34, 1.56, 0.64, 1)",
             padding: "40px"
           }}>
-            <div style={{ fontSize: "4rem", marginBottom: "16px" }}>
-              {isEvent && tournament.event_theme === "noel" ? "🏆🎄" : "🏆"}
+            {/* Étoile dorée */}
+            <div style={{
+              marginBottom: "20px",
+              animation: "trophyGlow 2s ease-in-out infinite",
+              display: "flex",
+              justifyContent: "center"
+            }}>
+              <svg width="72" height="72" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L13.5 8L20 8.5L15 13L16.5 20L12 16.5L7.5 20L9 13L4 8.5L10.5 8L12 2Z"
+                  fill="#FFD700" stroke="#FFE8A0" strokeWidth="0.8" strokeLinejoin="round" />
+              </svg>
             </div>
+
             <h1 style={{
               fontFamily: "var(--font-display)",
-              fontSize: "2.5rem",
+              fontSize: "clamp(1.8rem, 5vw, 2.8rem)",
               fontWeight: 800,
               textTransform: "uppercase",
-              color: "#FFD700",
-              margin: "0 0 8px",
-              textShadow: "0 0 30px rgba(255,215,0,0.6)"
+              background: "linear-gradient(90deg, #C9A227 0%, #FFD700 30%, #FFF4D0 50%, #FFD700 70%, #C9A227 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundSize: "200% auto",
+              animation: "goldShimmerDetail 3s linear infinite",
+              margin: "0 0 12px",
+              letterSpacing: "0.03em"
             }}>
-              {isEvent && tournament.event_theme === "noel" ? "Champion de Noël !" : "Champion !"}
+              {isEvent && tournament.event_theme === "noel" ? "Champion de Noël" : "Champion"}
             </h1>
+
+            <div style={{
+              height: "1px",
+              width: "200px",
+              margin: "0 auto 20px",
+              background: "linear-gradient(90deg, transparent, rgba(255,215,0,0.5), transparent)"
+            }} />
+
             <p style={{
-              fontSize: "1.3rem",
-              color: "#fff",
-              margin: "8px 0 20px",
-              fontWeight: 700
+              fontSize: "1rem",
+              color: "rgba(255,255,255,0.6)",
+              margin: "0 0 8px",
+              fontWeight: 600,
+              textTransform: "uppercase",
+              letterSpacing: "0.1em"
             }}>
-              Tu remportes <span style={{ color: "#FFD700", fontSize: "1.8rem" }}>{new Intl.NumberFormat("fr-FR").format(Math.round(pot * 0.8))} F</span>
+              Tu remportes
             </p>
+            <p style={{
+              fontSize: "clamp(2rem, 6vw, 3.2rem)",
+              color: "#FFD700",
+              margin: "0 0 28px",
+              fontWeight: 800,
+              fontFamily: "var(--font-display)",
+              textShadow: "0 0 25px rgba(255,215,0,0.5)"
+            }}>
+              {new Intl.NumberFormat("fr-FR").format(Math.round(pot * 0.8))} F
+            </p>
+
+            {/* Particules dorées */}
             <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, pointerEvents: "none", overflow: "hidden" }}>
-              {Array.from({ length: 40 }).map((_, i) => (
+              {Array.from({ length: 50 }).map((_, i) => (
                 <span key={i} style={{
                   position: "absolute",
                   top: "-20px",
-                  left: `${(i * 2.5) % 100}%`,
-                  width: "8px",
-                  height: "8px",
-                  borderRadius: "2px",
-                  background: ["#FFD700", "#FF4444", "#2ECC71", "#1DC3FF", "#FF6600"][i % 5],
-                  animation: `confetti ${2 + (i % 3)}s linear infinite`,
-                  animationDelay: `${(i % 7) * 0.4}s`
+                  left: `${(i * 2) % 100}%`,
+                  width: `${4 + (i % 3) * 2}px`,
+                  height: `${4 + (i % 3) * 2}px`,
+                  borderRadius: i % 2 === 0 ? "50%" : "2px",
+                  background: isEvent && tournament.event_theme === "noel"
+                    ? ["#FFD700", "#FFD700", "#FFF4D0", "#C9A227"][i % 4]
+                    : ["#FFD700", "#2ECC71", "#1DC3FF", "#FF6600"][i % 4],
+                  boxShadow: `0 0 ${4 + (i % 3) * 2}px ${["#FFD700", "#FFF4D0", "#C9A227"][i % 3]}`,
+                  animation: `confettiDetail ${2.5 + (i % 4)}s linear infinite`,
+                  animationDelay: `${(i % 8) * 0.35}s`
                 }}/>
               ))}
             </div>
+
             <button
               onClick={(e) => { e.stopPropagation(); setShowWinnerAnim(true); }}
               className="button"
-              style={{ marginTop: "20px" }}
+              style={{ marginTop: "10px", position: "relative", zIndex: 3 }}
             >
               Fermer
             </button>
           </div>
+
           <style>{`
-            @keyframes fadeIn {
+            @keyframes fadeInDetail {
               from { opacity: 0; }
               to { opacity: 1; }
             }
-            @keyframes bounceIn {
-              0% { transform: scale(0.3); opacity: 0; }
-              50% { transform: scale(1.05); }
-              70% { transform: scale(0.9); }
-              100% { transform: scale(1); opacity: 1; }
+            @keyframes championSlide {
+              0% { transform: translateY(60px) scale(0.8); opacity: 0; }
+              60% { transform: translateY(-10px) scale(1.05); }
+              100% { transform: translateY(0) scale(1); opacity: 1; }
             }
-            @keyframes confetti {
+            @keyframes trophyGlow {
+              0%, 100% { filter: drop-shadow(0 0 10px rgba(255,215,0,0.4)); transform: scale(1); }
+              50% { filter: drop-shadow(0 0 25px rgba(255,215,0,0.7)); transform: scale(1.08); }
+            }
+            @keyframes confettiDetail {
               0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-              100% { transform: translateY(100vh) rotate(720deg); opacity: 0.5; }
+              100% { transform: translateY(100vh) rotate(540deg); opacity: 0.3; }
             }
           `}</style>
         </div>

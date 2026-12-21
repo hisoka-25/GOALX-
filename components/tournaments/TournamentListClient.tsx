@@ -30,58 +30,165 @@ const PLAYER_OPTIONS = [4, 8, 16];
 const FEE_OPTIONS = [500, 1000, 2000, 5000];
 
 // ─── Bannière événementielle (thème Noël) ───
+function Snowflake({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <g stroke="#fff" strokeWidth="1.2" strokeLinecap="round">
+        <line x1="12" y1="2" x2="12" y2="22" />
+        <line x1="2" y1="12" x2="22" y2="12" />
+        <line x1="5" y1="5" x2="19" y2="19" />
+        <line x1="19" y1="5" x2="5" y2="19" />
+        <path d="M12 4l-2 2M12 4l2 2" />
+        <path d="M12 20l-2-2M12 20l2-2" />
+        <path d="M4 12l2-2M4 12l2 2" />
+        <path d="M20 12l-2-2M20 12l-2 2" />
+        <circle cx="12" cy="12" r="1.5" fill="#fff" stroke="none" />
+      </g>
+    </svg>
+  );
+}
+
 function EventBanner({ label, theme }: { label: string; theme: string }) {
   if (theme === "noel") {
     return (
       <div style={{
         position: "relative",
         overflow: "hidden",
-        borderRadius: "14px",
-        padding: "20px 24px",
+        borderRadius: "16px",
+        padding: "28px 24px",
         marginBottom: "20px",
-        background: "linear-gradient(135deg, #1a0a0a 0%, #2d0a0a 40%, #0a1a0a 100%)",
-        border: "1px solid rgba(255,215,0,0.25)",
+        background: "radial-gradient(ellipse at 50% 0%, #1a1228 0%, #0d0815 60%, #080510 100%)",
+        border: "1px solid rgba(255,215,0,0.18)",
+        boxShadow: "0 0 40px rgba(255,215,0,0.08), inset 0 1px 0 rgba(255,255,255,0.05)",
         textAlign: "center"
       }}>
-        {/* Flocons de neige */}
-        <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, pointerEvents: "none", overflow: "hidden" }}>
-          {Array.from({ length: 12 }).map((_, i) => (
+        {/* Halo doré pulsant */}
+        <div style={{
+          position: "absolute",
+          top: "-60px",
+          left: "50%",
+          transform: "translateX(-50%)",
+          width: "200px",
+          height: "120px",
+          background: "radial-gradient(ellipse, rgba(255,215,0,0.15) 0%, transparent 70%)",
+          animation: "haloPulse 4s ease-in-out infinite",
+          pointerEvents: "none"
+        }} />
+
+        {/* Guirlande lumineuse en haut */}
+        <div style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: "4px",
+          display: "flex",
+          justifyContent: "space-around",
+          pointerEvents: "none"
+        }}>
+          {Array.from({ length: 18 }).map((_, i) => (
             <span key={i} style={{
-              position: "absolute",
-              top: `${Math.random() * 100}%`,
-              left: `${(i * 8.5) % 100}%`,
-              fontSize: `${10 + Math.random() * 8}px`,
-              opacity: 0.4 + Math.random() * 0.4,
-              color: "#fff",
-              animation: `snowfall ${4 + Math.random() * 4}s linear infinite`,
-              animationDelay: `${Math.random() * 4}s`
-            }}>❄</span>
+              width: "5px",
+              height: "5px",
+              borderRadius: "50%",
+              background: ["#FFD700", "#FF4444", "#2ECC71", "#FFD700", "#1DC3FF"][i % 5],
+              boxShadow: `0 0 8px ${["#FFD700", "#FF4444", "#2ECC71", "#FFD700", "#1DC3FF"][i % 5]}`,
+              opacity: 0.3,
+              animation: `bulbBlink 2s ease-in-out infinite`,
+              animationDelay: `${i * 0.15}s`
+            }} />
           ))}
         </div>
-        <div style={{ position: "relative", zIndex: 1 }}>
-          <span style={{ fontSize: "2rem", display: "block", marginBottom: "4px" }}>🎄</span>
+
+        {/* Flocons SVG qui tombent */}
+        <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, pointerEvents: "none", overflow: "hidden" }}>
+          {Array.from({ length: 14 }).map((_, i) => {
+            const sz = 8 + (i % 4) * 3;
+            return (
+              <span key={i} style={{
+                position: "absolute",
+                top: "-30px",
+                left: `${(i * 7.3) % 100}%`,
+                opacity: 0.15 + (i % 3) * 0.15,
+                animation: `snowfallList ${6 + (i % 5)}s linear infinite`,
+                animationDelay: `${(i % 6) * 0.9}s`
+              }}>
+                <Snowflake size={sz} />
+              </span>
+            );
+          })}
+        </div>
+
+        {/* Étoiles scintillantes */}
+        <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, pointerEvents: "none" }}>
+          {Array.from({ length: 8 }).map((_, i) => (
+            <span key={i} style={{
+              position: "absolute",
+              top: `${10 + (i * 11) % 70}%`,
+              left: `${5 + (i * 13) % 90}%`,
+              width: "2px",
+              height: "2px",
+              borderRadius: "50%",
+              background: "#fff",
+              boxShadow: "0 0 4px #fff",
+              animation: `twinkle 2.5s ease-in-out infinite`,
+              animationDelay: `${i * 0.4}s`
+            }} />
+          ))}
+        </div>
+
+        {/* Contenu */}
+        <div style={{ position: "relative", zIndex: 2 }}>
+          <div style={{ marginBottom: "6px", display: "flex", justifyContent: "center" }}>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L13.5 8L20 8.5L15 13L16.5 20L12 16.5L7.5 20L9 13L4 8.5L10.5 8L12 2Z"
+                fill="#FFD700" stroke="#FFD700" strokeWidth="0.5" strokeLinejoin="round" />
+            </svg>
+          </div>
           <span style={{
             fontFamily: "var(--font-display)",
             fontSize: "1.4rem",
             fontWeight: 800,
             textTransform: "uppercase",
-            background: "linear-gradient(90deg, #FFD700, #FF4444, #2ECC71, #FFD700)",
+            background: "linear-gradient(90deg, #C9A227 0%, #FFD700 30%, #FFF4D0 50%, #FFD700 70%, #C9A227 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             backgroundSize: "200% auto",
-            animation: "shimmer 3s linear infinite"
+            animation: "goldShimmer 4s linear infinite",
+            letterSpacing: "0.05em",
+            display: "block"
           }}>
             {label}
           </span>
+          <div style={{
+            marginTop: "8px",
+            height: "1px",
+            width: "120px",
+            margin: "8px auto 0",
+            background: "linear-gradient(90deg, transparent, rgba(255,215,0,0.4), transparent)"
+          }} />
         </div>
+
         <style>{`
-          @keyframes snowfall {
-            0% { transform: translateY(-20px) rotate(0deg); }
-            100% { transform: translateY(120px) rotate(360deg); }
+          @keyframes snowfallList {
+            0% { transform: translateY(-30px) rotate(0deg); }
+            100% { transform: translateY(200px) rotate(180deg); }
           }
-          @keyframes shimmer {
+          @keyframes goldShimmer {
             0% { background-position: 0% center; }
             100% { background-position: 200% center; }
+          }
+          @keyframes haloPulse {
+            0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+          }
+          @keyframes bulbBlink {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+          }
+          @keyframes twinkle {
+            0%, 100% { opacity: 0.1; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
           }
         `}</style>
       </div>
