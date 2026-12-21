@@ -39,6 +39,11 @@ begin
     return json_build_object('success', false, 'message', 'Seul le créateur peut annuler');
   end if;
 
+  -- Les tournois événementiels ne peuvent pas être annulés
+  if tourney.is_event = true then
+    return json_build_object('success', false, 'message', 'Les tournois événementiels ne peuvent pas être annulés');
+  end if;
+
   -- Vérifier que le tournoi n'est pas déjà annulé ou terminé
   if tourney.status in ('CANCELLED', 'COMPLETED') then
     return json_build_object('success', false, 'message', 'Tournoi déjà ' || lower(tourney.status));

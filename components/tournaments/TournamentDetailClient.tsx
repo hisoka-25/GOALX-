@@ -57,10 +57,10 @@ export default function TournamentDetailClient({
   const [cancelling, setCancelling] = useState(false);
   const [showWinnerAnim, setShowWinnerAnim] = useState(false);
 
+  const isEvent = tournament.is_event;
   const isCreator = tournament.created_by === currentUserId;
   const hasPlayedMatches = rounds.some(r => r.status === "COMPLETED");
-  const canCancel = isCreator && !hasPlayedMatches && tournament.status !== "CANCELLED" && tournament.status !== "COMPLETED";
-  const isEvent = tournament.is_event;
+  const canCancel = isCreator && !hasPlayedMatches && tournament.status !== "CANCELLED" && tournament.status !== "COMPLETED" && !isEvent;
   const isWinner = tournament.winner_id === currentUserId;
 
   async function handleCancel() {
