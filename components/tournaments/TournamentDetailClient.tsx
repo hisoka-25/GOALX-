@@ -64,7 +64,7 @@ export default function TournamentDetailClient({
   const isWinner = tournament.winner_id === currentUserId;
 
   async function handleCancel() {
-    if (!confirm("Annuler ce tournoi ? Tous les joueurs seront remboursés.")) return;
+    if (!confirm("⚠️ ATTENTION\n\nTu es sur le point d'ANNULER ce tournoi.\nTous les joueurs seront remboursés.\n\nClique sur OK pour confirmer ou Annuler pour garder le tournoi.")) return;
     setCancelling(true);
     setError(null);
     try {
