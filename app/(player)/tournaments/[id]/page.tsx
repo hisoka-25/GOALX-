@@ -121,13 +121,13 @@ export default async function TournamentDetailPage({
         backgroundImage: "url(/tournament-bg.jpeg)",
         backgroundSize: "cover",
         backgroundPosition: "center",
-        opacity: 0.25
+        opacity: 0.35
       }} />
       <div style={{
         position: "fixed",
         top: 0, left: 0, right: 0, bottom: 0,
         zIndex: 0,
-        background: "linear-gradient(180deg, rgba(5,8,16,0.55) 0%, rgba(8,12,24,0.45) 100%)"
+        background: "linear-gradient(180deg, rgba(5,8,16,0.35) 0%, rgba(8,12,24,0.25) 100%)"
       }} />
 
       <Link href="/tournaments" className="backArrow" style={{ marginBottom: "20px", display: "inline-flex" }}>

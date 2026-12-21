@@ -17,7 +17,7 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.25;
+  opacity: 0.35;
 }
 
 .pageOverlay {
@@ -27,7 +27,7 @@
   right: 0;
   bottom: 0;
   z-index: 0;
-  background: linear-gradient(180deg, rgba(5,8,16,0.55) 0%, rgba(8,12,24,0.45) 100%);
+  background: linear-gradient(180deg, rgba(5,8,16,0.35) 0%, rgba(8,12,24,0.25) 100%);
 }
 
 .heading {
@@ -43,10 +43,11 @@
   line-height: 0.8;
   letter-spacing: -0.065em;
   text-transform: uppercase;
+  color: #fff;
 }
 
 .heading h1 em {
-  color: var(--primary);
+  color: #E63946;
   font-style: inherit;
 }
 

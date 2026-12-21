@@ -219,13 +219,13 @@ function TournamentCard({ t }: { t: TournamentListItem }) {
   return (
     <div style={{
       border: isEvent
-        ? "1px solid rgba(255,215,0,0.3)"
+        ? "1px solid rgba(230,57,70,0.4)"
         : "1px solid var(--border)",
       borderRadius: "12px",
       padding: "16px",
       background: isEvent
-        ? "linear-gradient(160deg, rgba(45,10,10,0.6), rgba(14,21,48,0.72))"
-        : "rgba(14,21,48,0.72)",
+        ? "linear-gradient(160deg, rgba(60,12,12,0.75), rgba(14,21,48,0.8))"
+        : "rgba(14,21,48,0.8)",
       display: "flex",
       flexDirection: "column",
       gap: "12px"
@@ -252,7 +252,7 @@ function TournamentCard({ t }: { t: TournamentListItem }) {
           <span style={{
             fontSize: "0.72rem",
             fontWeight: 700,
-            color: isEvent ? "#FFD700" : "var(--primary)"
+            color: isEvent ? "#fff" : "var(--primary)"
           }}>
             Gagnant : {new Intl.NumberFormat("fr-FR").format(Math.round(t.pot * 0.8))} F
           </span>
@@ -265,22 +265,21 @@ function TournamentCard({ t }: { t: TournamentListItem }) {
         fontSize: "1.2rem",
         fontWeight: 800,
         textTransform: "uppercase",
-        color: isEvent ? "#FFD700" : "var(--text)"
+        color: isEvent ? "#E63946" : "var(--text)"
       }}>
-        {t.event_theme === "noel" && "🎄 "}
         {t.name}
       </h3>
 
       {t.code && t.status === "REGISTRATION" && (
-        <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "0.75rem", color: "var(--muted)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "0.75rem", color: "#fff" }}>
           <Ticket style={{ width: 14, height: 14 }} />
-          Code : <strong style={{ fontFamily: "var(--font-display)", letterSpacing: "0.1em", color: "var(--text)" }}>{t.code}</strong>
+          Code : <strong style={{ fontFamily: "var(--font-display)", letterSpacing: "0.1em", color: "#E63946" }}>{t.code}</strong>
         </div>
       )}
 
-      <div style={{ display: "flex", gap: "14px", fontSize: "0.78rem", color: "var(--text-soft)" }}>
+      <div style={{ display: "flex", gap: "14px", fontSize: "0.78rem", color: "#fff" }}>
         <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-          <Users style={{ width: 15, height: 15, color: "var(--primary)" }} />
+          <Users style={{ width: 15, height: 15, color: "#E63946" }} />
           {t.player_count}/{t.max_players}
         </span>
         <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
@@ -665,9 +664,9 @@ export default function TournamentListClient({
           style={{
             padding: "12px 20px",
             border: "none",
-            borderBottom: activeTab === "event" ? "3px solid #FFD700" : "3px solid transparent",
+            borderBottom: activeTab === "event" ? "3px solid #E63946" : "3px solid transparent",
             background: "transparent",
-            color: activeTab === "event" ? "#FFD700" : "var(--muted)",
+            color: activeTab === "event" ? "#E63946" : "var(--muted)",
             fontFamily: "var(--font-display)",
             fontSize: "0.85rem",
             fontWeight: 800,
@@ -685,9 +684,9 @@ export default function TournamentListClient({
             <span style={{
               padding: "1px 7px",
               borderRadius: "999px",
-              background: "rgba(255,215,0,0.2)",
+              background: "rgba(230,57,70,0.2)",
               fontSize: "0.65rem",
-              color: "#FFD700"
+              color: "#E63946"
             }}>
               {eventTournaments.length}
             </span>
@@ -735,17 +734,17 @@ export default function TournamentListClient({
             <div style={{
               borderRadius: "12px",
               minHeight: "200px",
-              border: "1px solid rgba(255,215,0,0.15)",
+              border: "1px solid rgba(230,57,70,0.15)",
               padding: "30px",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
-              background: "rgba(14,21,48,0.72)",
+              background: "rgba(14,21,48,0.8)",
               textAlign: "center"
             }}>
-              <Gift style={{ width: 40, height: 40, color: "#5a4a1a" }} />
-              <h2 style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", fontWeight: 800, textTransform: "uppercase", margin: "16px 0 8px", color: "#FFD700" }}>
+              <Gift style={{ width: 40, height: 40, color: "#E63946" }} />
+              <h2 style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", fontWeight: 800, textTransform: "uppercase", margin: "16px 0 8px", color: "#E63946" }}>
                 Aucun événement
               </h2>
               <p style={{ color: "var(--muted)", fontSize: "0.8rem", maxWidth: "350px" }}>
@@ -753,23 +752,19 @@ export default function TournamentListClient({
               </p>
             </div>
           ) : (
-            <div>
+            <div style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
+              gap: "16px"
+            }}>
               {eventTournaments.map((t) => (
-                <div key={t.id}>
+                <div key={t.id} style={{ display: "flex", flexDirection: "column", gap: "0" }}>
                   {t.event_label && t.event_theme && (
                     <EventBanner label={t.event_label} theme={t.event_theme} />
                   )}
+                  <TournamentCard t={t} />
                 </div>
               ))}
-              <div style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-                gap: "14px"
-              }}>
-                {eventTournaments.map((t) => (
-                  <TournamentCard key={t.id} t={t} />
-                ))}
-              </div>
             </div>
           )}
         </div>
