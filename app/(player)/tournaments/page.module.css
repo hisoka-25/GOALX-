@@ -1,7 +1,33 @@
 .page {
+  position: relative;
   width: min(100%, 1100px);
   margin: 0 auto;
   padding: 30px 20px 80px;
+  z-index: 1;
+}
+
+.pageBg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  background-image: url(/tournament-bg.jpeg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.12;
+}
+
+.pageOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(5,8,16,0.88) 0%, rgba(8,12,24,0.82) 100%);
 }
 
 .heading {

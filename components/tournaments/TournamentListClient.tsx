@@ -379,7 +379,59 @@ export default function TournamentListClient({
   }
 
   return (
-    <div>
+    <div style={{ position: "relative", zIndex: 1 }}>
+      {/* ─── Neige globale sur toute la page ─── */}
+      <div style={{
+        position: "fixed",
+        top: 0, left: 0, right: 0, bottom: 0,
+        pointerEvents: "none",
+        zIndex: 0,
+        overflow: "hidden"
+      }}>
+        {Array.from({ length: 25 }).map((_, i) => {
+          const sz = 6 + (i % 5) * 3;
+          const drift = i % 2 === 0 ? 15 : -15;
+          return (
+            <span key={i} style={{
+              position: "absolute",
+              top: "-30px",
+              left: `${(i * 4.1) % 100}%`,
+              opacity: 0.1 + (i % 4) * 0.12,
+              animation: `globalSnow${i % 3} ${8 + (i % 7)}s linear infinite`,
+              animationDelay: `${(i % 8) * 1.1}s`
+            }}>
+              <svg width={sz} height={sz} viewBox="0 0 24 24" fill="none">
+                <g stroke="#fff" strokeWidth="1" strokeLinecap="round">
+                  <line x1="12" y1="2" x2="12" y2="22" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <line x1="5" y1="5" x2="19" y2="19" />
+                  <line x1="19" y1="5" x2="5" y2="19" />
+                  <path d="M12 4l-2 2M12 4l2 2M12 20l-2-2M12 20l2-2M4 12l2-2M4 12l2 2M20 12l-2-2M20 12l-2 2" />
+                  <circle cx="12" cy="12" r="1" fill="#fff" stroke="none" />
+                </g>
+              </svg>
+            </span>
+          );
+        })}
+        <style>{`
+          @keyframes globalSnow0 {
+            0% { transform: translateY(-30px) translateX(0px) rotate(0deg); }
+            50% { transform: translateY(50vh) translateX(15px) rotate(180deg); }
+            100% { transform: translateY(105vh) translateX(0px) rotate(360deg); }
+          }
+          @keyframes globalSnow1 {
+            0% { transform: translateY(-30px) translateX(0px) rotate(0deg); }
+            50% { transform: translateY(50vh) translateX(-15px) rotate(180deg); }
+            100% { transform: translateY(105vh) translateX(0px) rotate(360deg); }
+          }
+          @keyframes globalSnow2 {
+            0% { transform: translateY(-30px) translateX(0px) rotate(0deg); }
+            50% { transform: translateY(50vh) translateX(10px) rotate(-180deg); }
+            100% { transform: translateY(105vh) translateX(0px) rotate(-360deg); }
+          }
+        `}</style>
+      </div>
+
       {/* Actions : Créer ou Rejoindre */}
       <div style={{
         display: "grid",

@@ -95,6 +95,9 @@ export default async function TournamentsPage() {
 
   return (
     <div className={styles.page}>
+      <div className={styles.pageBg} />
+      <div className={styles.pageOverlay} />
+
       <Link href="/dashboard" className="backArrow">
         <ArrowLeft />
       </Link>
