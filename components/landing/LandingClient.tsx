@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import { Header } from "@/components/landing/Header";
-import { HeroSection } from "@/components/landing/HeroSection";
+import { HeroSection } from "@/components/landing/HeroSection"; // À remettre après l'événement Noël
 import { NoelHeroSection } from "@/components/landing/NoelHeroSection";
 import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
 import { PayoutSimulatorSection } from "@/components/landing/PayoutSimulatorSection";
@@ -110,7 +110,6 @@ export default function LandingClient() {
 
       <main className="relative flex flex-1 flex-col justify-between">
         <div>
-          <HeroSection onStartDuel={triggerAction} />
           <NoelHeroSection />
           <HowItWorksSection highlighted={howItWorksHighlighted} />
           <PayoutSimulatorSection onStartDuel={triggerAction} />
