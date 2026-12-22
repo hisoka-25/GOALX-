@@ -20,7 +20,7 @@ export default async function TournamentsPage() {
 
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error || !user) {
-    redirect("/login");
+    redirect("/login?redirect=%2Ftournaments");
   }
 
   // Tournois classiques (non-événementiels)

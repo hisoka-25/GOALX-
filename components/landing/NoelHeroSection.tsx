@@ -154,7 +154,7 @@ export function NoelHeroSection() {
 
           {/* Bouton */}
           <a
-            href="/login?redirect=%2Ftournaments"
+            href="/tournaments"
             className="mt-5 inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-lg border border-[#E63946]/50 bg-gradient-to-r from-[#E63946] to-[#c92a37] px-6 py-3 text-[14px] font-bold uppercase tracking-[0.04em] text-white shadow-[0_6px_26px_rgba(230,57,70,0.42)] transition hover:brightness-110 active:scale-[0.99]"
           >
             PARTICIPER AU TOURNOI
