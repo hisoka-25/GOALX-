@@ -120,6 +120,22 @@ export function NoelHeroSection() {
             Inscris-toi et prouve que tu es le meilleur sur eFootball.
           </p>
 
+          {/* Phrase choc */}
+          <div
+            className="mt-4 flex items-center gap-3 rounded-xl border border-[#E63946]/30 bg-[#E63946]/8 px-4 py-3 backdrop-blur-sm"
+            style={{ background: "rgba(230,57,70,0.10)" }}
+          >
+            <span className="font-display text-[1rem] font-extrabold uppercase tracking-tight text-white sm:text-[1.1rem]">
+              2 000 F pour entrer.
+            </span>
+            <span className="font-display text-[1rem] font-extrabold uppercase tracking-tight text-[#E63946] sm:text-[1.1rem]">
+              5 matchs à gagner.
+            </span>
+            <span className="font-display text-[1rem] font-extrabold uppercase tracking-tight text-[#FFD700] sm:text-[1.1rem]">
+              40 000 F à empocher.
+            </span>
+          </div>
+
           {/* Infos */}
           <div className="mt-4 flex flex-wrap gap-4 text-[0.82rem] text-white">
             <span className="flex items-center gap-2">
