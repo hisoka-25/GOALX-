@@ -116,7 +116,7 @@ export function NoelHeroSection() {
           </h2>
 
           <p className="mt-3 max-w-[420px] text-[13.5px] leading-[1.6] text-[#DCE6F7] drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)] sm:text-[15px]">
-            32 joueurs. Élimination directe. Le champion remporte la cagnotte.
+            Élimination directe. Le champion remporte la cagnotte.
             Inscris-toi et prouve que tu es le meilleur sur eFootball.
           </p>
 
@@ -140,7 +140,7 @@ export function NoelHeroSection() {
           <div className="mt-4 flex flex-wrap gap-4 text-[0.82rem] text-white">
             <span className="flex items-center gap-2">
               <Users className="h-4 w-4 text-[#E63946]" />
-              32 joueurs
+              Inscriptions ouvertes
             </span>
             <span className="flex items-center gap-2">
               <Trophy className="h-4 w-4 text-[#E63946]" />
