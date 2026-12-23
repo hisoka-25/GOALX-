@@ -152,6 +152,12 @@ export function NoelHeroSection() {
             </span>
           </div>
 
+          {/* Code tournoi */}
+          <div className="mt-3 flex items-center gap-2 text-[0.82rem] text-white">
+            <span className="text-[#E63946] font-bold">Code :</span>
+            <span className="font-display text-[1.1rem] font-extrabold tracking-[0.15em] text-[#FFD700]">NOEL26</span>
+          </div>
+
           {/* Bouton */}
           <a
             href="/tournaments"

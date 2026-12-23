@@ -154,6 +154,11 @@ export default function CguPage() {
           <a href="mailto:laraigneehisoka@gmail.com">
             laraigneehisoka@gmail.com
           </a>
+          <br />
+          WhatsApp :{" "}
+          <a href="https://wa.me/2250501471442" target="_blank" rel="noopener noreferrer">
+            00 225 05 01 47 14 42
+          </a>
         </Section>
 
         <p className={styles.legal}>

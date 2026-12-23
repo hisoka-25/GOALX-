@@ -486,7 +486,7 @@ function EventTournamentCard({ t }: { t: TournamentListItem }) {
         <div style={{ display: "flex", gap: "20px", fontSize: "0.82rem", color: "#fff" }}>
           <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
             <Users style={{ width: 16, height: 16, color: "#E63946" }} />
-            {t.player_count}/{t.max_players}
+            {t.player_count} inscrit{t.player_count > 1 ? "s" : ""}
           </span>
           <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
             <Swords style={{ width: 16, height: 16, color: "#E63946" }} />

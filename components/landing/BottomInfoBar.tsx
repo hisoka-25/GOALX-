@@ -145,6 +145,14 @@ export function BottomInfoBar({
                 >
                   Assistance joueurs 24/7
                 </a>
+                <a
+                  href="https://wa.me/2250501471442"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 py-0.5 text-[#29E879] transition hover:text-white"
+                >
+                  WhatsApp : 00 225 05 01 47 14 42
+                </a>
               </li>
             </ul>
           </div>
