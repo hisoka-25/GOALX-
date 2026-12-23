@@ -153,6 +153,12 @@ export function BottomInfoBar({
                 >
                   WhatsApp : 00 225 05 01 47 14 42
                 </a>
+                <a
+                  href="mailto:goalxs225@gmail.com"
+                  className="inline-block py-0.5 transition hover:text-white"
+                >
+                  E-mail : goalxs225@gmail.com
+                </a>
               </li>
             </ul>
           </div>

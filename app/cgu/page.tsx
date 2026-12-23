@@ -151,8 +151,8 @@ export default function CguPage() {
           compte ou à une transaction, contacte le support :
           <br />
           E-mail :{" "}
-          <a href="mailto:laraigneehisoka@gmail.com">
-            laraigneehisoka@gmail.com
+          <a href="mailto:goalxs225@gmail.com">
+            goalxs225@gmail.com
           </a>
           <br />
           WhatsApp :{" "}
